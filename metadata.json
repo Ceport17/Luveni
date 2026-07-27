@@ -1,0 +1,6 @@
+{
+  "name": "Luveni – Katzenvermittlung & Tierschutz Portugal",
+  "description": "Eigenständige, moderne Website für das Tierschutzprojekt Luveni in Portugal mit emotionaler Bildsprache, Katzenvermittlung, Instagram-Feed und Kontakt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
