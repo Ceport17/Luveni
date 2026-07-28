@@ -166,15 +166,16 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
           </ul>
         </nav>
 
-        {/* Mobile center area: translation button centered on small screens */}
-        <div className="md:hidden flex-1 flex justify-center">
+        {/* Mobile center area: translation button centered on the full top bar */}
+        <div className="md:hidden absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
           <button
             onClick={() => setLanguage(language === 'pt' ? 'de' : 'pt')}
             aria-label="Sprache wechseln"
-            className="inline-flex items-center justify-center w-10 h-10 rounded bg-white/95 text-[#0f0b08] shadow-sm border border-[#4a382c]"
+            data-pt-button
+            className="pt-button inline-flex items-center justify-center w-10 h-10 rounded bg-white/95 text-[#0f0b08] shadow-sm border border-[#4a382c]"
             title={t.translateBtn}
           >
-            <span className="text-sm font-extrabold">PT</span>
+            <span className="text-sm font-extrabold">{language === 'pt' ? 'DE' : 'PT'}</span>
           </button>
         </div>
 

@@ -94,6 +94,40 @@ h1, h2, h3, .font-display {
   /* inline transform from JS will animate smoothly due to transition above */
 }
 
+/* PT button special effects */
+.pt-button {
+  position: relative;
+  z-index: 70;
+}
+.pt-button::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(255,204,0,0.0), rgba(255,230,110,0.2), rgba(255,204,0,0.0));
+  opacity: 0;
+  transition: opacity 450ms ease, transform 450ms ease;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+
+/* highlight animation on load */
+.pt-button.animate-highlight::before {
+  opacity: 1;
+  transform: scale(1.02);
+  box-shadow: 0 4px 18px rgba(255,204,0,0.18), inset 0 0 12px rgba(255,230,110,0.28);
+}
+
+/* small highlight pulse for the pseudo-element only (button itself must not move) */
+.pt-button.pulse::before {
+  animation: pt-glow 1600ms ease-in-out 900ms 1;
+}
+@keyframes pt-glow {
+  0% { opacity: 0; transform: scale(0.9); box-shadow: none; }
+  35% { opacity: 1; transform: scale(1.03); box-shadow: 0 8px 28px rgba(255,204,0,0.22), inset 0 0 14px rgba(255,230,110,0.28); }
+  100% { opacity: 0; transform: scale(1.0); box-shadow: none; }
+}
+
 /* Masked content inside hero slides */
 .mask {
   overflow: hidden;
