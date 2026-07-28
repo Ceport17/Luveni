@@ -175,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
             className="pt-button inline-flex items-center justify-center w-10 h-10 rounded bg-white/95 text-[#0f0b08] shadow-sm border border-[#4a382c]"
             title={t.translateBtn}
           >
-            <span className="text-sm font-extrabold">{language === 'pt' ? 'DE' : 'PT'}</span>
+            <span className="text-sm font-extrabold">PT</span>
           </button>
         </div>
 

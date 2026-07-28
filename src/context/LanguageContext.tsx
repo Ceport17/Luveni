@@ -142,7 +142,7 @@ export const translations = {
       intro: 'Du hast Fragen, interessierst dich für eine Katze oder möchtest mich einfach irgendwie unterstützen?',
       title: 'SCHREIB MIR GERNE',
       successTitle: 'Vielen Dank!',
-      successDesc: 'Deine Nachricht wurde erfolgreich gesendet. Ich melde mich so schnell wie möglich persönlich bei dir.',
+      successDesc: 'Ich habe deine Nachricht erhalten und melde mich ganz schnell bei dir.',
       sendAnother: 'Weitere Nachricht senden',
       labelName: 'Name *',
       placeholderName: 'Dein vollständiger Name',
@@ -309,9 +309,9 @@ export const translations = {
       tagline: 'GATOS ACOLHIDOS EM PORTUGAL',
       title: 'ADOÇÃO',
       more: 'MAIS »',
-      bottomCta: 'Gostarias de doar algum dinheiro para este projeto?',
+      bottomCta: 'Gostavas de doar algum dinheiro para este projeto?',
       photoPlaceholder: 'Em breve verás aqui a foto de um gato que podes adotar.',
-      siamNoticeTitle: 'O que gostaria de te dizer sobre os gatos Siameses...',
+      siamNoticeTitle: 'O que gostava de te dizer sobre os gatos Siameses...',
       siamNoticeDesc: 'Não te admires de ver por aqui vários gatos cruzados de Siamês – esta raça é muito comum na aldeia. É muito importante saberes que, embora sejam incrivelmente fofos, têm um caráter particularmente apegado, carinhoso e que exige muita atenção. Por favor, informa-te bem sobre esta raça antes de adotar! 🤎',
     },
 
@@ -382,7 +382,7 @@ export const translations = {
       p1: 'Tenho 30 anos, vivo em Hamburgo e estudei primeiro Ciência Política e mais tarde Informática de Comunicação Social. Dois cursos bastante diferentes, mas que hoje se complementam perfeitamente. Porque o que mais me interessa é como as pessoas, a comunicação e a tecnologia se interligam.',
       p2: 'Hoje trabalho como AI Manager na área de Marketing para uma grande instituição de ensino. O meu trabalho é uma mistura de automação, sistemas de agentes de IA, web design e de como a IA pode ser verdadeiramente útil no dia a dia. E adoro tudo nisso.',
       p3: 'A minha empresa permite-me trabalhar até seis meses por ano a partir do estrangeiro dentro da UE. É só por isso que posso passar vários meses em Portugal, continuar o meu trabalho principal e simultaneamente construir o Luveni.',
-      p4: 'A minha compreensão técnica ajuda-me muito nisso. Por exemplo, construí este site em poucos dias por mim mesma, sem agência e sem pagar quase nada. A IA apoia-me a acelerar processos e a manter o esforço digital o menor possível.',
+      p4: 'A minha compreensão técnica ajuda-me muito nisso. Por exemplo, construí este site em poucos dias por mim mesma, sem agência e com um orçamento bastante reduzido. A IA apoia-me a acelerar processos e a manter o esforço digital o menor possível.',
       p5: 'Porque a IA torna muitas coisas mais rápidas, mas não automaticamente melhores. As ideias, a atitude e as decisões continuam a ser minhas. No LinkedIn partilho abertamente como construo o Luveni com a ajuda da IA e de sistemas de agentes, o que funciona, o que não funciona e as aprendizagens que vou reunindo.',
       p6: 'Para que a maior parte do meu tempo possa ir para o que realmente importa: o trabalho com os gatos no terreno 💛',
       linkedInText: 'No LinkedIn podes ver tudo o que já fiz profissionalmente. Lá escrevo sobre como a IA ajuda a construir pequenos projetos próprios com pouco orçamento.',
@@ -392,10 +392,10 @@ export const translations = {
 
     // Contact Section
     contact: {
-      intro: 'Tens dúvidas, estás interessado num gato ou gostarias de apoiar de alguma forma?',
+      intro: 'Tens dúvidas, estás interessado num gato ou gostavas de apoiar de alguma forma?',
       title: 'ESCREVE-ME',
       successTitle: 'Muito obrigada!',
-      successDesc: 'A tua mensagem foi enviada com sucesso. Entrarei em contacto contigo pessoalmente o mais brevemente possível.',
+      successDesc: 'Vou entrar em contacto contigoo mais brevemente possível.',
       sendAnother: 'Enviar outra mensagem',
       labelName: 'Nome *',
       placeholderName: 'O teu nome completo',

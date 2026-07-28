@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -8,21 +8,70 @@ interface ContactSectionProps {
   selectedCatName?: string;
 }
 
+// Keep TypeScript happy about the global turnstile object
+declare global {
+  interface Window {
+    turnstile?: any;
+  }
+}
+
 export const ContactSection: React.FC<ContactSectionProps> = ({
   initialSubject = 'Allgemeine Anfrage',
   initialCatInterest,
   selectedCatName,
 }) => {
   const { t } = useLanguage();
-  const defaultSubject = initialCatInterest || (selectedCatName ? `Adoptionsanfrage: ${selectedCatName}` : initialSubject);
 
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    phone: '',
-    subject: defaultSubject,
     message: '',
   });
+
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileWidgetId, setTurnstileWidgetId] = useState<number | null>(null);
+  const turnstileRef = useRef<HTMLDivElement | null>(null);
+
+  // (global declaration present above)
+
+  useEffect(() => {
+    // Load Turnstile script if not present
+    const scriptId = 'cf-turnstile-script';
+    const existing = document.getElementById(scriptId) as HTMLScriptElement | null;
+
+    const renderWidget = () => {
+      try {
+        if (!turnstileRef.current || !window.turnstile) return;
+        const id = window.turnstile.render(turnstileRef.current, {
+          sitekey: '0x4AAAAAAEAF-oKh5yo_JFLx',
+          callback: (token: string) => {
+            setTurnstileToken(token);
+          },
+          'error-callback': () => setTurnstileToken(null),
+          'expired-callback': () => setTurnstileToken(null),
+        });
+        setTurnstileWidgetId(id);
+      } catch (e) {
+        // ignore - turnstile may not be available in some environments
+      }
+    };
+
+    if (existing) {
+      if (window.turnstile) renderWidget();
+    } else {
+      const script = document.createElement('script');
+      script.id = scriptId;
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      script.async = true;
+      script.defer = true;
+      script.onload = () => renderWidget();
+      document.body.appendChild(script);
+    }
+
+    return () => {
+      // No cleanup of the script to avoid removing it if other components need it
+    };
+  }, []);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -34,17 +83,38 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     setErrorMessage('');
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch('https://formspree.io/f/xykrlgvp', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        }),
       });
 
-      const data = await response.json();
-      if (data.success) {
+      if (response.ok) {
+        // Reset form and show success state
+        setFormData({ name: '', email: '', message: '' });
+        // reset turnstile widget/token so user must re-validate for next submit
+        try {
+          if (window.turnstile && turnstileWidgetId != null) window.turnstile.reset(turnstileWidgetId);
+        } catch (e) {}
+        setTurnstileToken(null);
         setSubmitted(true);
       } else {
-        setErrorMessage(data.error || 'Fehler beim Senden der Nachricht.');
+        // Try to extract a helpful message from the response
+        let errMsg = 'Fehler beim Senden der Nachricht.';
+        try {
+          const data = await response.json();
+          if (data && (data.error || data.message)) errMsg = data.error || data.message;
+        } catch (e) {
+          // ignore json parse errors
+        }
+        setErrorMessage(errMsg);
       }
     } catch (err) {
       setErrorMessage('Verbindungsfehler. Bitte versuchen Sie es später erneut.');
@@ -131,43 +201,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder={t.contact.placeholderEmail}
+                  placeholder={"Deine E-Mail-Adresse"}
                   className="w-full bg-white border-2 border-[#4a382c] px-4 py-3 text-sm focus:outline-none focus:border-[#a49075]"
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label htmlFor="contact-phone" className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
-                  {t.contact.labelPhone}
-                </label>
-                <input
-                  id="contact-phone"
-                  name="phone"
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder={t.contact.placeholderPhone}
-                  className="w-full bg-white border-2 border-[#4a382c] px-4 py-3 text-sm focus:outline-none focus:border-[#a49075]"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="contact-subject" className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
-                  {t.contact.labelSubject}
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  type="text"
-                  required
-                  value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full bg-white border-2 border-[#4a382c] px-4 py-3 text-sm focus:outline-none focus:border-[#a49075]"
-                />
-              </div>
-            </div>
+            {/* Only name, email and message are required per spec */}
 
             <div className="space-y-2">
                 <label htmlFor="contact-message" className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
@@ -178,6 +218,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   name="message"
                   rows={5}
                   required
+                  minLength={10}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder={t.contact.placeholderMessage}
@@ -185,10 +226,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 />
             </div>
 
+            {/* Cloudflare Turnstile widget - placed above the submit button as requested */}
+            <div className="pt-2">
+              <div ref={turnstileRef} />
+            </div>
+
             <div>
               <button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || !turnstileToken}
                 className="bg-[#4a382c] hover:bg-[#36281e] text-white font-black text-xs uppercase px-8 py-4 transition-colors cursor-pointer inline-flex items-center gap-2 border border-[#4a382c]"
               >
                 {submitting ? (
