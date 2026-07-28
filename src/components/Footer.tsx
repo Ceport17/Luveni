@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenImpressum, onO
               <img
                 src="/logo.png"
                 alt="Luveni Logo"
-                className="h-10 sm:h-12 w-auto object-contain rounded"
+                className="h-12 sm:h-16 w-auto object-contain rounded"
               />
             </div>
             <p className="text-sm text-white/80 max-w-sm font-sans leading-relaxed">

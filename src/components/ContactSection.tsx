@@ -105,10 +105,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
+                <label htmlFor="contact-name" className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
                   {t.contact.labelName}
                 </label>
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
                   required
                   value={formData.name}
@@ -119,10 +121,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
+                <label htmlFor="contact-email" className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
                   {t.contact.labelEmail}
                 </label>
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
                   required
                   value={formData.email}
@@ -135,10 +139,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
+                <label htmlFor="contact-phone" className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
                   {t.contact.labelPhone}
                 </label>
                 <input
+                  id="contact-phone"
+                  name="phone"
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -148,10 +154,12 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
+                <label htmlFor="contact-subject" className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
                   {t.contact.labelSubject}
                 </label>
                 <input
+                  id="contact-subject"
+                  name="subject"
                   type="text"
                   required
                   value={formData.subject}
@@ -162,17 +170,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
-                {t.contact.labelMessage}
-              </label>
-              <textarea
-                rows={5}
-                required
-                value={formData.message}
-                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                placeholder={t.contact.placeholderMessage}
-                className="w-full bg-white border-2 border-[#4a382c] p-4 text-sm focus:outline-none focus:border-[#a49075]"
-              />
+                <label htmlFor="contact-message" className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
+                  {t.contact.labelMessage}
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows={5}
+                  required
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  placeholder={t.contact.placeholderMessage}
+                  className="w-full bg-white border-2 border-[#4a382c] p-4 text-sm focus:outline-none focus:border-[#a49075]"
+                />
             </div>
 
             <div>

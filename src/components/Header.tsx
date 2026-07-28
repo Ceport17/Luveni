@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
     <>
     <header
       role="banner"
-      className={`md:fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform ${hidden ? '-translate-y-full' : 'translate-y-0'} bg-transparent` +
+      className={`relative md:fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform ${hidden ? '-translate-y-full' : 'translate-y-0'} bg-transparent` +
         (isScrolled
           ? ' md:bg-[#FFF9F3] md:border-b-2 md:border-[#a49075] md:py-3 md:text-[#4a382c] md:shadow-sm'
           : ' md:bg-[#0f0b08] md:text-white md:py-4 md:border-b md:border-white/20')
@@ -139,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
           <img
             src="/logo.png"
             alt="Luveni Logo"
-            className="h-9 sm:h-11 w-auto object-contain rounded"
+            className="h-11 sm:h-14 w-auto object-contain rounded"
           />
         </a>
 
@@ -166,7 +166,19 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
           </ul>
         </nav>
 
-        {/* Right Action Group: Translation Flag Button on Desktop only */}
+        {/* Mobile center area: translation button centered on small screens */}
+        <div className="md:hidden flex-1 flex justify-center">
+          <button
+            onClick={() => setLanguage(language === 'pt' ? 'de' : 'pt')}
+            aria-label="Sprache wechseln"
+            className="inline-flex items-center justify-center w-10 h-10 rounded bg-white/95 text-[#0f0b08] shadow-sm border border-[#4a382c]"
+            title={t.translateBtn}
+          >
+            <span className="text-sm font-extrabold">PT</span>
+          </button>
+        </div>
+
+        {/* Right Action Group: Translation Flag Button on Desktop and burger on mobile */}
         <div className="flex items-center gap-4 ml-auto">
           {/* Translate Button on Desktop */}
           <button
@@ -180,7 +192,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
             </span>
           </button>
 
-          {/* Mobile Menu Button (hidden in header on mobile; floating button below) */}
+          {/* Mobile Menu Button placeholder on mobile (actual floating button & overlay rendered below) */}
           <div className="md:hidden" />
         </div>
       </div>
