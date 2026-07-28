@@ -36,6 +36,20 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // animate mobile PT button on mount (reliable even if main.tsx load timing differs)
+  useEffect(() => {
+    try {
+      const btn = document.querySelector<HTMLElement>('[data-pt-button]');
+      if (btn) {
+        btn.classList.add('animate-highlight');
+        setTimeout(() => btn.classList.add('pulse'), 900);
+        setTimeout(() => btn.classList.remove('animate-highlight'), 2200);
+      }
+    } catch (e) {
+      // ignore
+    }
+  }, []);
+
   // manage focus and accessibility when mobile menu opens
   useEffect(() => {
     const panel = panelRef.current;
@@ -175,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
             className="pt-button inline-flex items-center justify-center w-10 h-10 rounded bg-white/95 text-[#0f0b08] shadow-sm border border-[#4a382c]"
             title={t.translateBtn}
           >
-            <span className="text-sm font-extrabold">PT</span>
+            <span className="text-sm font-extrabold">{language === 'pt' ? 'DE' : 'PT'}</span>
           </button>
         </div>
 
@@ -285,4 +299,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
     </>
   );
 };
+
+
+
 

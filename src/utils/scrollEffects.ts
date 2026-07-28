@@ -10,10 +10,20 @@ export function initScrollEffects() {
     entries.forEach((entry) => {
       const el = entry.target as HTMLElement;
       if (entry.isIntersecting) {
+        // Add the reveal class when the element first becomes visible.
+        // Do NOT remove the class when it leaves the viewport so that
+        // animations don't replay when the user scrolls back up.
         el.classList.add('in');
-      } else {
-        el.classList.remove('in');
+
+        // We can stop observing this element once it's been revealed to
+        // avoid unnecessary work and prevent re-triggering the reveal.
+        try {
+          io.unobserve(el);
+        } catch (e) {
+          // ignore if unobserve fails for some reason
+        }
       }
+      // intentionally do nothing when entry.isIntersecting === false
     });
   }, { threshold: 0.12 });
 
