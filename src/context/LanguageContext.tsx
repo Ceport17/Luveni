@@ -162,7 +162,7 @@ export const translations = {
       desc: 'Ein kleines, lokales Katzenprojekt in Nordportugal. Einfach ich, die versucht, dort zu helfen, wo\'s gerade nötig ist.',
       navTitle: 'Navigation',
       contactTitle: 'Kontakt und Impressum',
-      location: 'Ein kleines Dorf bei Guimarães, Portugal & Deutschland',
+      location: 'Ein kleines Dorf bei Guimarães.',
       rights: 'Alle Rechte vorbehalten.',
     },
 
@@ -415,7 +415,7 @@ export const translations = {
       desc: 'Um pequeno projeto local para gatos no Norte de Portugal. Simplesmente eu a tentar ajudar onde é preciso.',
       navTitle: 'Navegação',
       contactTitle: 'Contacto e Ficha Técnica',
-      location: 'Pequena aldeia perto de Guimarães, Portugal e Alemanha',
+      location: 'Pequena aldeia perto de Guimarães.',
       rights: 'Todos os direitos reservados.',
     },
 

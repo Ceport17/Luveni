@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Globe } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -11,15 +11,91 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, currentView = 'home' }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
+  const burgerRef = useRef<HTMLButtonElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const { language, setLanguage, toggleLanguage, t } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 30);
+
+      // hide on scroll down, show on scroll up (desktop only)
+      if (currentY > lastScrollY.current && currentY > 100) {
+        // scrolling down
+        setHidden(true);
+      } else {
+        // scrolling up
+        setHidden(false);
+      }
+      lastScrollY.current = currentY;
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // manage focus and accessibility when mobile menu opens
+  useEffect(() => {
+    const panel = panelRef.current;
+    const burger = burgerRef.current;
+
+    const prevActive = document.activeElement as HTMLElement | null;
+
+    const setAriaHiddenForMain = (hide: boolean) => {
+      const main = document.querySelector('main');
+      if (main) main.setAttribute('aria-hidden', hide ? 'true' : 'false');
+    };
+
+    if (mobileMenuOpen) {
+      // prevent background scroll
+      document.body.style.overflow = 'hidden';
+      setAriaHiddenForMain(true);
+
+      // focus first focusable element in panel
+      if (panel) {
+        const focusable = panel.querySelector<HTMLElement>(
+          'button, a, input, [tabindex]:not([tabindex="-1"])'
+        );
+        (focusable || panel).focus();
+      }
+
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          setMobileMenuOpen(false);
+          burger?.focus();
+        } else if (e.key === 'Tab' && panel) {
+          // simple focus trap
+          const focusables = Array.from(
+            panel.querySelectorAll<HTMLElement>('a, button, input, [tabindex]:not([tabindex="-1"])')
+          ).filter((el) => !el.hasAttribute('disabled'));
+          if (focusables.length === 0) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      window.addEventListener('keydown', onKey);
+      return () => {
+        window.removeEventListener('keydown', onKey);
+        document.body.style.overflow = '';
+        setAriaHiddenForMain(false);
+        if (prevActive) prevActive.focus();
+      };
+    } else {
+      // ensure cleanup if closed
+      document.body.style.overflow = '';
+      setAriaHiddenForMain(false);
+    }
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { name: t.nav.donation, href: '#spenden', isAboutMe: false },
@@ -40,12 +116,14 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
   };
 
   return (
+    <>
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-[#FFF9F3] border-b-2 border-[#a49075] py-3 text-[#4a382c] shadow-sm'
-          : 'bg-[#0f0b08] text-white py-4 border-b border-white/20'
-      }`}
+      role="banner"
+      className={`md:fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform ${hidden ? '-translate-y-full' : 'translate-y-0'} bg-transparent` +
+        (isScrolled
+          ? ' md:bg-[#FFF9F3] md:border-b-2 md:border-[#a49075] md:py-3 md:text-[#4a382c] md:shadow-sm'
+          : ' md:bg-[#0f0b08] md:text-white md:py-4 md:border-b md:border-white/20')
+      }
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
         {/* Brand Logo - Sharp & Bold */}
@@ -56,6 +134,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
             handleLinkClick('#hero');
           }}
           className="flex items-center gap-3 group shrink-0"
+          aria-label="Luveni Startseite"
         >
           <img
             src="/logo.png"
@@ -65,23 +144,26 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
         </a>
 
         {/* Navigation Links - Spacious Editorial */}
-        <nav className="hidden md:flex items-center gap-8 xl:gap-10 text-xs xl:text-sm font-bold tracking-wider uppercase ml-4">
-          {navLinks.map((link) => {
-            const isActiveAboutMe = link.isAboutMe && currentView === 'about-me';
-            return (
-              <button
-                key={link.name}
-                onClick={() => handleLinkClick(link.href, link.isAboutMe)}
-                className={`transition-colors cursor-pointer whitespace-nowrap ${
-                  isActiveAboutMe
-                    ? 'text-[#ffcc00] font-black underline underline-offset-4 decoration-2'
-                    : 'hover:text-[#ffcc00]'
-                }`}
-              >
-                {link.name}
-              </button>
-            );
-          })}
+        <nav role="navigation" aria-label="Hauptnavigation" className="hidden md:flex items-center gap-8 xl:gap-10 text-xs xl:text-sm font-bold tracking-wider uppercase ml-4">
+          <ul className="flex items-center gap-8 xl:gap-10">
+            {navLinks.map((link) => {
+              const isActiveAboutMe = link.isAboutMe && currentView === 'about-me';
+              return (
+                <li key={link.name}>
+                  <button
+                    onClick={() => handleLinkClick(link.href, link.isAboutMe)}
+                    className={`transition-colors cursor-pointer whitespace-nowrap ${
+                      isActiveAboutMe
+                        ? 'text-[#ffcc00] font-black underline underline-offset-4 decoration-2'
+                        : 'hover:text-[#ffcc00]'
+                    }`}
+                  >
+                    {link.name}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         </nav>
 
         {/* Right Action Group: Translation Flag Button on Desktop only */}
@@ -98,21 +180,47 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
             </span>
           </button>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-current cursor-pointer"
-            aria-label="Menü"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Mobile Menu Button (hidden in header on mobile; floating button below) */}
+          <div className="md:hidden" />
         </div>
       </div>
+    </header>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#FFF9F3] text-[#4a382c] border-b-2 border-[#a49075] px-6 py-6 font-bold uppercase tracking-wider space-y-4 text-center">
-          {/* Language Switcher row in mobile menu */}
+    {/* Floating mobile burger button */}
+    <div className="md:hidden">
+      <button
+        ref={burgerRef}
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        aria-label="Menü"
+        aria-expanded={mobileMenuOpen}
+        aria-controls="mobile-menu"
+        className="fixed top-4 right-4 w-12 h-12 rounded-full bg-white/95 text-[#0f0b08] shadow-lg z-[60] flex items-center justify-center transition-transform"
+      >
+        {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+      </button>
+
+      {/* Mobile Overlay Menu */}
+      <div
+        aria-hidden={!mobileMenuOpen}
+        className={`fixed inset-0 z-50 ${mobileMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
+      >
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className={`absolute inset-0 bg-black transition-opacity duration-300 ${
+            mobileMenuOpen ? 'opacity-40' : 'opacity-0'
+          }`}
+        />
+        <div
+          id="mobile-menu"
+          ref={panelRef}
+          role="dialog"
+          aria-modal={true}
+          aria-label="Hauptmenü"
+          tabIndex={-1}
+          className={`absolute top-16 right-4 left-4 mx-auto bg-[#FFF9F3] text-[#4a382c] rounded-lg shadow-2xl transform transition-all duration-350 p-6 font-bold uppercase tracking-wider space-y-4 ${
+            mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+          }`}
+        >
           <div className="pb-3 border-b border-[#a49075]/30 flex items-center justify-center gap-3">
             <span className="text-xs text-[#5c4a38]">Sprache / Idioma:</span>
             <div className="flex items-center gap-1.5">
@@ -138,25 +246,30 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
               </button>
             </div>
           </div>
-          {navLinks.map((link) => {
-            const isActiveAboutMe = link.isAboutMe && currentView === 'about-me';
-            return (
-              <button
-                key={link.name}
-                onClick={() => handleLinkClick(link.href, link.isAboutMe)}
-                className={`block w-full text-center py-2 border-b border-[#a49075]/20 transition-colors cursor-pointer ${
-                  isActiveAboutMe
-                    ? 'text-[#ffcc00] font-black'
-                    : 'hover:text-[#a49075]'
-                }`}
-              >
-                {link.name}
-              </button>
-            );
-          })}
+
+          <nav role="navigation" aria-label="Mobilmenü">
+            <ul>
+              {navLinks.map((link) => {
+                const isActiveAboutMe = link.isAboutMe && currentView === 'about-me';
+                return (
+                  <li key={link.name}>
+                    <button
+                      onClick={() => handleLinkClick(link.href, link.isAboutMe)}
+                      className={`block w-full text-center py-3 border-b border-[#a49075]/20 transition-colors cursor-pointer ${
+                        isActiveAboutMe ? 'text-[#ffcc00] font-black' : 'hover:text-[#a49075]'
+                      }`}
+                    >
+                      {link.name}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         </div>
-      )}
-    </header>
+      </div>
+    </div>
+    </>
   );
 };
 
