@@ -42,22 +42,22 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
           {t.aboutMe?.p5 && <p>{t.aboutMe.p5}</p>}
           {t.aboutMe?.p6 && <p>{t.aboutMe.p6}</p>}
 
-          {/* Veni & Lux paragraph with accompanying image */}
-          <div className="flex flex-col sm:flex-row items-start gap-6">
-            <div className="flex-1">
+          {/* Veni & Lux image above paragraph (larger) */}
+          <div className="space-y-6">
+            <div className="border-4 border-[#4a382c] bg-black overflow-hidden">
+              <img
+                src={veniluxImg}
+                alt="Veni und Lux"
+                className="w-full h-[320px] sm:h-[420px] md:h-[520px] object-cover"
+              />
+            </div>
+
+            <div>
               <p>
                 Hier seht ihr Veni und Lux. Veni (Siam) ist die Katze aus Portugal. Einige Monate danach zog Lux aus dem
                 Tierheim Geesthacht bei uns ein. Seitdem sind die beiden unzertrennlich und ein perfect Match... sie spielen,
                 kuscheln und ergänzen sich einfach richtig gut.
               </p>
-            </div>
-
-            <div className="w-full sm:w-1/3 border-4 border-[#4a382c] bg-black overflow-hidden">
-              <img
-                src={veniluxImg}
-                alt="Veni und Lux"
-                className="w-full h-[220px] sm:h-[200px] object-cover"
-              />
             </div>
           </div>
         </div>
