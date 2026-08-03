@@ -71,14 +71,7 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
           </div>
         </div>
 
-        {/* Feature Photograph with Sharp Frame (matching Über LUVENI) */}
-        <div className="border-4 border-[#4a382c] bg-black overflow-hidden">
-          <img
-            src={uebermichImg}
-            alt="Celia Rodrigues - LUVENI"
-            className="w-full h-[450px] sm:h-[580px] object-cover [object-position:40%_40%] scale-[1.15] sm:scale-100 transition-transform"
-          />
-        </div>
+        {/* (Removed duplicate portrait — main portrait is displayed above the intro paragraph) */}
 
         {/* LinkedIn Section at the end of text */}
         <div className="pt-8 border-t-2 border-[#ffcc00]/40 space-y-4">
