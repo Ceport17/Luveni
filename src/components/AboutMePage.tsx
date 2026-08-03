@@ -35,7 +35,16 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
 
         {/* Paragraphs of Text */}
         <div className="space-y-6 text-base sm:text-lg text-[#4a382c] leading-relaxed font-sans font-medium">
-          {t.aboutMe?.p1 && <p>{t.aboutMe.p1}</p>}
+          {/* Personal portrait placed directly above the first paragraph */}
+          <div className="border-4 border-[#4a382c] bg-black overflow-hidden">
+            <img
+              src={uebermichImg}
+              alt="Celia Rodrigues"
+              className="w-full h-[360px] sm:h-[460px] md:h-[520px] object-cover [object-position:40%_40%]"
+            />
+          </div>
+
+          {t.aboutMe?.p1 && <p className="pt-4">{t.aboutMe.p1}</p>}
           {t.aboutMe?.p2 && <p>{t.aboutMe.p2}</p>}
           {t.aboutMe?.p3 && <p>{t.aboutMe.p3}</p>}
           {t.aboutMe?.p4 && <p>{t.aboutMe.p4}</p>}
@@ -44,11 +53,11 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
 
           {/* Veni & Lux image above paragraph (larger) */}
           <div className="space-y-6">
-            <div className="border-4 border-[#4a382c] bg-black overflow-hidden">
+            <div className="border-4 border-[#4a382c] bg-black overflow-hidden max-w-3xl mx-auto mb-8">
               <img
                 src={veniluxImg}
                 alt="Veni und Lux"
-                className="w-full h-[320px] sm:h-[420px] md:h-[520px] object-cover"
+                className="w-full h-[320px] sm:h-[420px] md:h-[520px] object-cover [object-position:50%_30%]"
               />
             </div>
 
