@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Linkedin, ExternalLink, Home } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import uebermichImg from './uebermich.webp';
+import veniluxImg from './venilux.webp';
 
 interface AboutMePageProps {
   onBackToHome: () => void;
@@ -40,6 +41,25 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
           {t.aboutMe?.p4 && <p>{t.aboutMe.p4}</p>}
           {t.aboutMe?.p5 && <p>{t.aboutMe.p5}</p>}
           {t.aboutMe?.p6 && <p>{t.aboutMe.p6}</p>}
+
+          {/* Veni & Lux paragraph with accompanying image */}
+          <div className="flex flex-col sm:flex-row items-start gap-6">
+            <div className="flex-1">
+              <p>
+                Hier seht ihr Veni und Lux. Veni (Siam) ist die Katze aus Portugal. Einige Monate danach zog Lux aus dem
+                Tierheim Geesthacht bei uns ein. Seitdem sind die beiden unzertrennlich und ein perfect Match... sie spielen,
+                kuscheln und ergänzen sich einfach richtig gut.
+              </p>
+            </div>
+
+            <div className="w-full sm:w-1/3 border-4 border-[#4a382c] bg-black overflow-hidden">
+              <img
+                src={veniluxImg}
+                alt="Veni und Lux"
+                className="w-full h-[220px] sm:h-[200px] object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Feature Photograph with Sharp Frame (matching Über LUVENI) */}

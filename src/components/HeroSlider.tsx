@@ -14,26 +14,27 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onNavigate }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const { t } = useLanguage();
 
-  const heroImages = [
-    {
-      id: 1,
-      imageUrl: hero1,
-      caption: t.hero.slide1,
-      objectPosition: 'object-[85%_center] md:object-center',
-    },
-    {
-      id: 2,
-      imageUrl: hero2,
-      caption: t.hero.slide2,
-      objectPosition: 'object-[65%_center] md:object-center',
-    },
-    {
-      id: 3,
-      imageUrl: hero3,
-      caption: t.hero.slide3,
-      objectPosition: 'object-right md:object-center',
-    },
-  ];
+    const heroImages = [
+      {
+        id: 1,
+        // Use smaller responsive images where possible (imported webp already optimized)
+        imageUrl: hero1,
+        caption: t.hero.slide1,
+        objectPosition: 'object-[85%_center] md:object-center',
+      },
+      {
+        id: 2,
+        imageUrl: hero2,
+        caption: t.hero.slide2,
+        objectPosition: 'object-[65%_center] md:object-center',
+      },
+      {
+        id: 3,
+        imageUrl: hero3,
+        caption: t.hero.slide3,
+        objectPosition: 'object-right md:object-center',
+      },
+    ];
 
   // Auto-slide to the left every 5 seconds
   useEffect(() => {
@@ -57,6 +58,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ onNavigate }) => {
               <img
                 src={slide.imageUrl}
                 alt={slide.caption}
+                loading={slide.id === 1 ? 'eager' : 'lazy'}
+                decoding="async"
                 className={`w-full h-full object-cover select-none ${slide.objectPosition}`}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />

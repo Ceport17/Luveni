@@ -52,7 +52,26 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
+
+    // Serve static assets with aggressive caching for hashed files and
+    // short/no-cache for index.html to allow deploys to update quickly.
+    app.use(
+      express.static(distPath, {
+        setHeaders(res, filePath) {
+          if (filePath.endsWith('.html')) {
+            // Always revalidate HTML so clients get latest index.html
+            res.setHeader('Cache-Control', 'no-cache');
+          } else if (filePath.includes(path.sep + 'assets' + path.sep) || /\.[0-9a-f]{8,}\.\w+$/.test(filePath)) {
+            // Hashed asset files -> long cache
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else {
+            // default small caching
+            res.setHeader('Cache-Control', 'public, max-age=86400');
+          }
+        },
+      })
+    );
+
     app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
     });

@@ -46,6 +46,7 @@
 
   <body class="bg-[#FFF9F3] text-[#2c231d] antialiased selection:bg-[#ffe26e] selection:text-[#2c231d]">
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- Defer non-critical inline scripts by keeping only module bootstrap here -->
+    <script type="module" src="/src/main.tsx" defer></script>
   </body>
 </html>

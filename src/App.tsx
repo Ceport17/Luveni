@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense, lazy } from 'react';
 import { Header } from './components/Header';
 import { HeroSlider } from './components/HeroSlider';
 import { ProjectIntro } from './components/ProjectIntro';
 import { PersonalAboutBanner } from './components/PersonalAboutBanner';
 import { AboutMePage } from './components/AboutMePage';
 import { CatAdoptionGrid } from './components/CatAdoptionGrid';
-import { DonationSection } from './components/DonationSection';
 import { CatDetailModal } from './components/CatDetailModal';
-import { InstagramSection } from './components/InstagramSection';
+// Lazy-load non-critical sections to reduce initial JS bundle and network activity
+const DonationSection = lazy(() => import('./components/DonationSection').then(m => ({ default: m.DonationSection })));
+const InstagramSection = lazy(() => import('./components/InstagramSection').then(m => ({ default: m.InstagramSection })));
 import { AdoptionInfoSection } from './components/AdoptionInfoSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
@@ -125,11 +126,15 @@ export default function App() {
               onNavigateContact={handleSelectContactForCat}
             />
 
-            {/* 4. GoFundMe Spendenaktion (Kastrations-Finanzierung) */}
-            <DonationSection />
+            {/* 4. GoFundMe Spendenaktion (Kastrations-Finanzierung) - lazy loaded */}
+            <Suspense fallback={<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">Lade Spenden-Bereich…</div>}>
+              <DonationSection />
+            </Suspense>
 
-            {/* 4. Instagram-Bereich */}
-            <InstagramSection />
+            {/* 4. Instagram-Bereich - lazy loaded */}
+            <Suspense fallback={<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">Lade Instagram-Bereich…</div>}>
+              <InstagramSection />
+            </Suspense>
 
             {/* 5. Vermittlungsinformationen */}
             <AdoptionInfoSection
@@ -179,6 +184,7 @@ export default function App() {
     </LanguageProvider>
   );
 }
+
 
 
 

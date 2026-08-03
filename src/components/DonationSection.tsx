@@ -44,15 +44,16 @@ export const DonationSection: React.FC = () => {
               {t.donation.gratitude}
             </p>
 
-            <a
-              href="https://www.gofundme.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-[#4a382c] hover:bg-[#382a20] text-[#ffcc00] font-black text-sm sm:text-base py-3.5 px-7 uppercase tracking-wider transition-all inline-flex items-center gap-2 border-2 border-[#0f0b08] shadow-md hover:scale-[1.02] shrink-0"
-            >
-              <span>{t.donation.btnText}</span>
-              <ExternalLink className="w-4 h-4 text-[#ffcc00]" />
-            </a>
+             <a
+               href="https://gofund.me/19596bbaa"
+               target="_blank"
+               rel="noopener noreferrer noopener noreferrer"
+               className="bg-[#4a382c] hover:bg-[#382a20] text-[#ffcc00] font-black text-sm sm:text-base py-3.5 px-7 uppercase tracking-wider transition-all inline-flex items-center gap-2 border-2 border-[#0f0b08] shadow-md hover:scale-[1.02] shrink-0"
+               aria-label="Weiterleitung zu GoFundMe"
+             >
+               <span>{t.donation.btnText}</span>
+               <ExternalLink className="w-4 h-4 text-[#ffcc00]" />
+             </a>
           </div>
 
         </div>
