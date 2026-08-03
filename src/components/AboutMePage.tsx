@@ -53,11 +53,11 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
 
           {/* Veni & Lux image above paragraph (larger) */}
           <div className="space-y-6">
-            <div className="border-4 border-[#4a382c] bg-black overflow-hidden max-w-3xl mx-auto mb-8">
+            <div className="border-4 border-[#4a382c] bg-black overflow-hidden mb-8">
               <img
                 src={veniluxImg}
                 alt="Veni und Lux"
-                className="w-full h-[320px] sm:h-[420px] md:h-[520px] object-cover [object-position:50%_30%]"
+                className="w-full h-[360px] sm:h-[460px] md:h-[520px] object-cover [object-position:50%_30%]"
               />
             </div>
 
