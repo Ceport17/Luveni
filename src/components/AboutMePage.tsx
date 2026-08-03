@@ -63,9 +63,8 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
 
             <div>
               <p>
-                Hier seht ihr Veni und Lux. Veni (Siam) ist die Katze aus Portugal. Einige Monate danach zog Lux aus dem
-                Tierheim Geesthacht bei uns ein. Seitdem sind die beiden unzertrennlich und ein perfect Match... sie spielen,
-                kuscheln und ergänzen sich einfach richtig gut.
+                {t.aboutMe?.veniLux ||
+                  'Hier seht ihr Veni und Lux. Veni (Siam) ist die Katze aus Portugal. Einige Monate danach zog Lux aus dem Tierheim Geesthacht bei uns ein. Seitdem sind die beiden unzertrennlich und ein perfect Match... sie spielen, kuscheln und ergänzen sich einfach richtig gut.'}
               </p>
             </div>
           </div>
