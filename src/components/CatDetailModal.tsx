@@ -31,7 +31,7 @@ export const CatDetailModal: React.FC<CatDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 overflow-y-auto" onClick={onClose}>
       <div className="bg-[#FFF9F3] text-[#4a382c] border-2 border-[#4a382c] max-w-2xl w-full p-6 sm:p-8 space-y-6 relative shadow-2xl my-8">
         
         {/* Close Button */}
@@ -40,20 +40,22 @@ export const CatDetailModal: React.FC<CatDetailModalProps> = ({
           className="absolute top-4 right-4 bg-[#4a382c] text-white p-2 hover:bg-[#a49075] transition-colors cursor-pointer"
           aria-label={t.modal.close}
         >
-          <X className="w-5 h-5" />
+          <span>schließen</span>
         </button>
 
         {/* Modal Content */}
         <div className="space-y-6">
           
-          {/* Main Photo Placeholder */}
+          {/* Main Photo Placeholder - will be replaced by clicked image(s) */}
           <div className="aspect-[4/3] bg-[#382a20] border-2 border-[#4a382c] overflow-hidden relative flex flex-col items-center justify-center p-6 sm:p-8 text-center">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#ffcc00]/20 text-[#ffcc00] flex items-center justify-center mb-3 sm:mb-4">
-              <CatIcon className="w-7 h-7 sm:w-8 sm:h-8" />
-            </div>
-            <p className="font-display font-bold text-sm sm:text-base text-[#ffcc00] uppercase tracking-wide leading-snug max-w-md">
-              {t.catsGrid.photoPlaceholder}
-            </p>
+            {/* We'll show the first available image if present */}
+            {cat.imageUrl ? (
+              <img src={cat.imageUrl} alt={cat.name} className="w-full h-full object-cover" />
+            ) : (
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#ffcc00]/20 text-[#ffcc00] flex items-center justify-center mb-3 sm:mb-4">
+                <CatIcon className="w-7 h-7 sm:w-8 sm:h-8" />
+              </div>
+            )}
           </div>
 
           {/* Title & Key Data */}
@@ -97,12 +99,6 @@ export const CatDetailModal: React.FC<CatDetailModalProps> = ({
 
           {/* Action Buttons */}
           <div className="pt-4 border-t-2 border-[#a49075] flex flex-wrap items-center justify-between gap-4">
-            <button
-              onClick={onClose}
-              className="bg-gray-200 hover:bg-gray-300 text-[#4a382c] font-black text-xs uppercase px-5 py-3 transition-colors cursor-pointer"
-            >
-              {t.modal.close}
-            </button>
             <button
               onClick={handleInquire}
               className="bg-[#ffcc00] hover:bg-[#ffd633] text-[#0f0b08] font-black text-xs uppercase px-6 py-3.5 transition-colors cursor-pointer inline-flex items-center gap-2 border border-[#0f0b08]"

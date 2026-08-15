@@ -48,40 +48,26 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle: 'Jede erfolgreiche Vermittlung erfüllt mich mit tiefer Dankbarkeit.',
     motiveTag: 'In ihrer neuen Familie',
     primaryCtaText: 'Vermittlungsablauf',
-    primaryCtaLink: '#informationen',
-  },
+    primaryCtaLink: '#vermittlung',
+  }
 ];
 
-export const CATS_DATA: Cat[] = [
+export const CATS: Cat[] = [
   {
     id: 'cat-1',
-    name: 'Hier steht bald ein Name',
-    age: 'In Vorbereitung',
+    name: 'Koro und Mel',
+    age: 'ca. Mai 2026',
     gender: 'weiblich',
     status: 'Frei',
-    shortDescription: 'Hier kannst du ein paar Details zu der Katze lesen.',
-    fullDescription: 'Hier kannst du ein paar Details zu der Katze lesen.',
-    imageUrl: '',
-    additionalImages: [],
+    shortDescription: 'Geschwister – werden nur zusammen vermittelt. Koro ist ein aktiver Siam-Mix und Mel kuschelt gern.',
+    fullDescription:
+      'Koro wird aussehen wie eine Siamkatze: immer gut drauf, vor nichts ängstlich und ständig am Springen und Klettern. Mel schnurrt schon, wenn sie dich sieht und könnte stundenlang mit dir kuscheln.\n\nDie beiden sind Geschwister und hängen sehr aneinander. Sie möchten zusammen ein Zuhause finden. Geboren ca. Mai 2026.',
+    imageUrl: '/src/components/mel.webp',
+    additionalImages: ['/src/components/mel_koro.webp', '/src/components/mel_koro2.webp', '/src/components/koro.webp', '/src/components/koro2.webp'],
     location: 'Pflegestelle bei Guimarães, Portugal',
-    tags: ['In Vorbereitung', 'Schützling'],
+    tags: ['In Vorbereitung', 'Schützling', 'Geschwister'],
     health: 'Tierärztlich versorgt, gechipt & geimpft',
-    story: 'Hier kannst du ein paar Details zu der Katze lesen.'
-  },
-  {
-    id: 'cat-2',
-    name: 'Hier steht bald ein Name',
-    age: 'In Vorbereitung',
-    gender: 'männlich',
-    status: 'Frei',
-    shortDescription: 'Hier kannst du ein paar Details zu der Katze lesen.',
-    fullDescription: 'Hier kannst du ein paar Details zu der Katze lesen.',
-    imageUrl: '',
-    additionalImages: [],
-    location: 'Pflegestelle bei Guimarães, Portugal',
-    tags: ['In Vorbereitung', 'Schützling'],
-    health: 'Tierärztlich versorgt, gechipt & geimpft',
-    story: 'Hier kannst du ein paar Details zu der Katze lesen.'
+    story: 'Geschwisterpaar – wird nur gemeinsam vermittelt.'
   },
   {
     id: 'cat-3',

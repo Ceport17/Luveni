@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import { Cat as CatIcon } from 'lucide-react';
 import { Cat } from '../types';
+import CatImageCarousel from './CatImageCarousel';
 import { useLanguage } from '../context/LanguageContext';
 
 interface CatAdoptionGridProps {
@@ -51,23 +52,26 @@ export const CatAdoptionGrid: React.FC<CatAdoptionGridProps> = ({
                 key={cat.id}
                 className="bg-[#4a382c] p-5 text-white shadow-md border-2 border-[#4a382c] flex flex-col justify-between group"
               >
-                {/* Top Image Box Placeholder */}
-                <div className="relative aspect-[4/3] bg-[#382a20] mb-5 border border-white/20 p-5 flex flex-col items-center justify-center text-center group-hover:border-[#ffcc00] transition-colors">
-                  <div className="w-12 h-12 rounded-full bg-[#ffcc00]/20 text-[#ffcc00] flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                    <CatIcon className="w-6 h-6" />
-                  </div>
-                  <p className="font-display font-bold text-xs sm:text-sm text-[#ffcc00] uppercase tracking-wide leading-snug">
-                    {t.catsGrid.photoPlaceholder}
-                  </p>
+                {/* Image carousel (swipeable / arrow nav) */}
+                <div className="relative aspect-[4/5] mb-5 border border-white/20 overflow-hidden bg-[#382a20] group-hover:border-[#ffcc00] transition-colors">
+                  <CatImageCarousel
+                    images={[cat.imageUrl, ...(cat.additionalImages || [])]}
+                    altPrefix={`${cat.name} & Geschwister`}
+                    onImageClick={(src) => {
+                      // open detail modal by synthesizing a cat object with combined info
+                      const detailEvent = new CustomEvent('openCatGallery', { detail: { images: [cat.imageUrl, ...(cat.additionalImages || [])], name: cat.name, fullDescription: cat.fullDescription, age: cat.age } });
+                      window.dispatchEvent(detailEvent as any);
+                    }}
+                  />
                 </div>
 
-                {/* Name & Short Description */}
+                {/* Name & Full Description (preview) */}
                 <div className="space-y-2 flex-1">
                   <h3 className="font-display text-base sm:text-lg font-bold text-[#ffcc00] uppercase tracking-tight leading-snug">
                     {cat.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-sans font-medium">
-                    {cat.shortDescription || cat.story}
+                  <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-sans font-medium whitespace-pre-line">
+                    {cat.fullDescription}
                   </p>
                 </div>
               </div>

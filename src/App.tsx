@@ -6,6 +6,7 @@ import { PersonalAboutBanner } from './components/PersonalAboutBanner';
 import { AboutMePage } from './components/AboutMePage';
 import { CatAdoptionGrid } from './components/CatAdoptionGrid';
 import { CatDetailModal } from './components/CatDetailModal';
+import CatGalleryModal from './components/CatGalleryModal';
 // Lazy-load non-critical sections to reduce initial JS bundle and network activity
 const DonationSection = lazy(() => import('./components/DonationSection').then(m => ({ default: m.DonationSection })));
 const InstagramSection = lazy(() => import('./components/InstagramSection').then(m => ({ default: m.InstagramSection })));
@@ -17,7 +18,7 @@ import { DatenschutzModal } from './components/DatenschutzModal';
 import { LanguageProvider } from './context/LanguageContext';
 import { ArrowUp } from 'lucide-react';
 
-import { HERO_SLIDES, CATS_DATA, ADOPTION_INFO_ITEMS } from './data/mockData';
+import { HERO_SLIDES, CATS, ADOPTION_INFO_ITEMS } from './data/mockData';
 import { Cat } from './types';
 
 export default function App() {
@@ -121,7 +122,7 @@ export default function App() {
 
             {/* 3. Katzenvermittlung (Kartenraster) */}
             <CatAdoptionGrid
-              cats={CATS_DATA}
+cats={CATS}
               onSelectCat={(cat) => setSelectedCat(cat)}
               onNavigateContact={handleSelectContactForCat}
             />
@@ -160,6 +161,8 @@ export default function App() {
           onClose={() => setSelectedCat(null)}
           onSelectContact={handleSelectContactForCat}
         />
+        {/* Global gallery modal (opens when an image in a card is clicked) */}
+        <CatGalleryModal />
 
         {/* Impressum Legal Notice Overlay */}
         <ImpressumModal
@@ -184,6 +187,7 @@ export default function App() {
     </LanguageProvider>
   );
 }
+
 
 
 
