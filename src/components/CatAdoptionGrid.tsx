@@ -43,41 +43,17 @@ export const CatAdoptionGrid: React.FC<CatAdoptionGridProps> = ({
           </div>
         </div>
 
-        {/* 1:1 Cards Grid Layout (Warm Dunkelbeige / Braun Cards) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {cats.map((rawCat) => {
-            const cat = getCatData(rawCat);
-            return (
-              <div
-                key={cat.id}
-                className="bg-[#4a382c] p-5 text-white shadow-md border-2 border-[#4a382c] flex flex-col justify-between group"
-              >
-                {/* Image carousel (swipeable / arrow nav) */}
-                <div className="relative aspect-[4/5] mb-5 border border-white/20 overflow-hidden bg-[#382a20] group-hover:border-[#ffcc00] transition-colors">
-                  <CatImageCarousel
-                    images={[cat.imageUrl, ...(cat.additionalImages || [])]}
-                    altPrefix={`${cat.name} & Geschwister`}
-                    onImageClick={(src) => {
-                      // open detail modal by synthesizing a cat object with combined info
-                      const detailEvent = new CustomEvent('openCatGallery', { detail: { images: [cat.imageUrl, ...(cat.additionalImages || [])], name: cat.name, fullDescription: cat.fullDescription, age: cat.age } });
-                      window.dispatchEvent(detailEvent as any);
-                    }}
-                  />
-                </div>
-
-                {/* Name & Full Description (preview) */}
-                <div className="space-y-2 flex-1">
-                  <h3 className="font-display text-base sm:text-lg font-bold text-[#ffcc00] uppercase tracking-tight leading-snug">
-                    {cat.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-sans font-medium whitespace-pre-line">
-                    {cat.fullDescription}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+<div className="text-center">
+  <p className="text-lg sm:text-xl font-medium text-[#4a382c]">
+Schau dir meine zu vermittelnden Katzen auf <a href="https://instagram.com/lu.veni" className="text-[#ffcc00] underline">Instagram @lu.veni</a> an!
+  </p>
+  <div className="flex justify-center mt-8 space-x-4">
+<img src="src/components/mel_koro2.webp" alt="Koro and Mel" className="w-48 h-48 object-cover rounded-full shadow-lg" />
+  </div>
+  <p className="mt-4 text-sm text-[#4a382c]">
+    Schreib mir gerne eine Nachricht, um mehr Bilder zu erhalten!
+  </p>
+</div>
 
       </div>
     </section>
