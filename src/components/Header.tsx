@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { handleLinkClick } from '../utils/links';
+import { PATHS } from '../routes';
 
 interface HeaderProps {
   onNavigate: (id: string) => void;
@@ -112,19 +114,19 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
   }, [mobileMenuOpen]);
 
   const navLinks = [
-    { name: t.nav.donation, href: '#spenden', isAboutMe: false },
-    { name: t.nav.cats, href: '#vermittlung', isAboutMe: false },
-    { name: t.nav.instagram, href: '#instagram', isAboutMe: false },
-    { name: t.nav.aboutMe || (language === 'pt' ? 'Sobre mim' : 'Über mich'), href: '#about-me', isAboutMe: true },
-    { name: t.nav.contact, href: '#kontakt', isAboutMe: false },
+    { name: t.nav.donation, href: '/#spenden', isAboutMe: false },
+    { name: t.nav.cats, href: '/#vermittlung', isAboutMe: false },
+    { name: t.nav.instagram, href: '/#instagram', isAboutMe: false },
+    { name: t.nav.aboutMe, href: PATHS.aboutMe, isAboutMe: true },
+    { name: t.nav.contact, href: '/#kontakt', isAboutMe: false },
   ];
 
-  const handleLinkClick = (href: string, isAboutMe?: boolean) => {
+  const goTo = (href: string, isAboutMe?: boolean) => {
     setMobileMenuOpen(false);
     if (isAboutMe) {
       onOpenAboutMe?.();
     } else {
-      const targetId = href.replace('#', '');
+      const targetId = href.split('#')[1] || 'hero';
       onNavigate(targetId);
     }
   };
@@ -133,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
     <>
     <header
       role="banner"
-      className={`relative md:fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform ${hidden ? '-translate-y-full' : 'translate-y-0'} bg-transparent` +
+      className={`relative md:fixed top-0 left-0 right-0 z-50 transition-all duration-300 transform ${hidden ? 'md:-translate-y-full' : 'translate-y-0'} bg-transparent` +
         (isScrolled
           ? ' md:bg-[#FFF9F3] md:border-b-2 md:border-[#a49075] md:py-3 md:text-[#4a382c] md:shadow-sm'
           : ' md:bg-[#0f0b08] md:text-white md:py-4 md:border-b md:border-white/20')
@@ -142,17 +144,16 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
         {/* Brand Logo - Sharp & Bold */}
         <a
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault();
-            handleLinkClick('#hero');
-          }}
+          href="/"
+          onClick={handleLinkClick(() => goTo('/#hero'))}
           className="flex items-center gap-3 group shrink-0"
           aria-label="Luveni Startseite"
         >
           <img
             src="/logo.png"
             alt="Luveni Logo"
+            width={168}
+            height={84}
             className="h-11 sm:h-14 w-auto object-contain rounded"
           />
         </a>
@@ -164,23 +165,24 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
               const isActiveAboutMe = link.isAboutMe && currentView === 'about-me';
               return (
                 <li key={link.name}>
-                  <button
-                    onClick={() => handleLinkClick(link.href, link.isAboutMe)}
-                    className={`transition-colors cursor-pointer whitespace-nowrap ${
+                  <a
+                    href={link.href}
+                    onClick={handleLinkClick(() => goTo(link.href, link.isAboutMe))}
+                    className={`normal-case transition-colors whitespace-nowrap ${
                       isActiveAboutMe
                         ? 'text-[#ffcc00] font-black underline underline-offset-4 decoration-2'
                         : 'hover:text-[#ffcc00]'
                     }`}
                   >
                     {link.name}
-                  </button>
+                  </a>
                 </li>
               );
             })}
           </ul>
         </nav>
 
-        {/* Mobile center area: translation button centered on the full top bar */}
+        {/* Mobil: Sprachumschalter mittig in der Kopfzeile */}
         <div className="md:hidden absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">
           <button
             onClick={() => setLanguage(language === 'pt' ? 'de' : 'pt')}
@@ -206,9 +208,6 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
               {t.translateBtn}
             </span>
           </button>
-
-          {/* Mobile Menu Button placeholder on mobile (actual floating button & overlay rendered below) */}
-          <div className="md:hidden" />
         </div>
       </div>
     </header>
@@ -229,6 +228,7 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
       {/* Mobile Overlay Menu */}
       <div
         aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
         className={`fixed inset-0 z-50 ${mobileMenuOpen ? 'pointer-events-auto' : 'pointer-events-none'}`}
       >
         <div
@@ -280,14 +280,15 @@ export const Header: React.FC<HeaderProps> = ({ onNavigate, onOpenAboutMe, curre
                 const isActiveAboutMe = link.isAboutMe && currentView === 'about-me';
                 return (
                   <li key={link.name}>
-                    <button
-                      onClick={() => handleLinkClick(link.href, link.isAboutMe)}
-                      className={`block w-full text-center py-3 border-b border-[#a49075]/20 transition-colors cursor-pointer ${
+                    <a
+                      href={link.href}
+                      onClick={handleLinkClick(() => goTo(link.href, link.isAboutMe))}
+                      className={`normal-case block w-full text-center py-3 border-b border-[#a49075]/20 transition-colors cursor-pointer ${
                         isActiveAboutMe ? 'text-[#ffcc00] font-black' : 'hover:text-[#a49075]'
                       }`}
                     >
                       {link.name}
-                    </button>
+                    </a>
                   </li>
                 );
               })}

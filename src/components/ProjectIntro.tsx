@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { handleLinkClick } from '../utils/links';
 import ueberLuveniImg from './ueberluveni.webp';
 
 interface ProjectIntroProps {
@@ -31,23 +32,18 @@ export const ProjectIntro: React.FC<ProjectIntroProps> = ({ onNavigate }) => {
 
         {/* Blog Article Body Text */}
         <div className="space-y-6 text-base sm:text-lg text-[#4a382c] leading-relaxed font-sans font-medium">
-          {t.intro.paragraphs ? (
-            t.intro.paragraphs.map((para: string, idx: number) => (
-              <p key={idx}>{para}</p>
-            ))
-          ) : (
-            <>
-              <p>{t.intro.p1}</p>
-              <p>{t.intro.p2}</p>
-            </>
-          )}
+          {t.intro.paragraphs.map((para, idx) => (
+            <p key={idx}>{para}</p>
+          ))}
         </div>
 
         {/* Feature Photograph with Sharp Frame */}
         <div className="border-4 border-[#4a382c] bg-black">
           <img
             src={ueberLuveniImg}
-            alt="Luveni Katzen in Portugal"
+            alt="Celia liegt auf dem Boden und streichelt ein kleines Kitten vor der Balkontür"
+            loading="lazy"
+            decoding="async"
             className="w-full h-[380px] sm:h-[480px] object-cover object-[65%_center]"
           />
         </div>
@@ -72,13 +68,14 @@ export const ProjectIntro: React.FC<ProjectIntroProps> = ({ onNavigate }) => {
             </div>
           </div>
           <div className="pt-2">
-            <button
-              onClick={() => onNavigate('vermittlung')}
-              className="bg-[#ffcc00] hover:bg-white text-[#0f0b08] font-black text-xs uppercase px-6 py-3 transition-colors cursor-pointer inline-flex items-center gap-2 border border-[#0f0b08]"
+            <a
+              href="/#vermittlung"
+              onClick={handleLinkClick(() => onNavigate('vermittlung'))}
+              className="bg-[#ffcc00] hover:bg-white text-[#0f0b08] font-black text-xs uppercase px-6 py-3 transition-colors inline-flex items-center gap-2 border border-[#0f0b08]"
             >
               <span>{t.intro.cta}</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </div>
 

@@ -2,12 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-interface ContactSectionProps {
-  initialSubject?: string;
-  initialCatInterest?: string;
-  selectedCatName?: string;
-}
-
 // Keep TypeScript happy about the global turnstile object
 declare global {
   interface Window {
@@ -15,11 +9,7 @@ declare global {
   }
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = ({
-  initialSubject = 'Allgemeine Anfrage',
-  initialCatInterest,
-  selectedCatName,
-}) => {
+export const ContactSection: React.FC = () => {
   const { t } = useLanguage();
 
   const [formData, setFormData] = useState({
@@ -29,53 +19,81 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   });
 
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-  const [turnstileWidgetId, setTurnstileWidgetId] = useState<number | null>(null);
+  const turnstileWidgetId = useRef<string | null>(null);
   const turnstileRef = useRef<HTMLDivElement | null>(null);
 
-  // (global declaration present above)
+  // Turnstile erst laden, wenn das Formular in die Nähe des Bildschirms kommt –
+  // spart beim Seitenaufruf ein großes Skript und einen iFrame.
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [nearViewport, setNearViewport] = useState(false);
 
   useEffect(() => {
-    // Load Turnstile script if not present
-    const scriptId = 'cf-turnstile-script';
-    const existing = document.getElementById(scriptId) as HTMLScriptElement | null;
-
-    const renderWidget = () => {
-      try {
-        if (!turnstileRef.current || !window.turnstile) return;
-        const id = window.turnstile.render(turnstileRef.current, {
-          sitekey: '0x4AAAAAAEAF-oKh5yo_JFLx',
-          callback: (token: string) => {
-            setTurnstileToken(token);
-          },
-          'error-callback': () => setTurnstileToken(null),
-          'expired-callback': () => setTurnstileToken(null),
-        });
-        setTurnstileWidgetId(id);
-      } catch (e) {
-        // ignore - turnstile may not be available in some environments
-      }
-    };
-
-    if (existing) {
-      if (window.turnstile) renderWidget();
-    } else {
-      const script = document.createElement('script');
-      script.id = scriptId;
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-      script.async = true;
-      script.defer = true;
-      script.onload = () => renderWidget();
-      document.body.appendChild(script);
+    const el = sectionRef.current;
+    if (!el || !('IntersectionObserver' in window)) {
+      setNearViewport(true);
+      return;
     }
-
-    return () => {
-      // No cleanup of the script to avoid removing it if other components need it
-    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNearViewport(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  // Cloudflare Turnstile laden und rendern, sobald das Formular sichtbar ist.
+  // Hängt an `submitted`, damit das Widget nach „Weitere Nachricht senden“ neu erscheint.
+  useEffect(() => {
+    if (submitted || !nearViewport) return;
+    let cancelled = false;
+
+    const renderWidget = () => {
+      if (cancelled || !turnstileRef.current || !window.turnstile) return;
+      turnstileWidgetId.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: '0x4AAAAAAEAF-oKh5yo_JFLx',
+        callback: (token: string) => setTurnstileToken(token),
+        'error-callback': () => setTurnstileToken(null),
+        'expired-callback': () => setTurnstileToken(null),
+      });
+    };
+
+    const scriptId = 'cf-turnstile-script';
+    const existing = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (window.turnstile) {
+      renderWidget();
+    } else if (existing) {
+      existing.addEventListener('load', renderWidget, { once: true });
+    } else {
+      const script = document.createElement('script');
+      script.id = scriptId;
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      script.async = true;
+      script.addEventListener('load', renderWidget, { once: true });
+      document.body.appendChild(script);
+    }
+
+    return () => {
+      cancelled = true;
+      if (window.turnstile && turnstileWidgetId.current) {
+        try {
+          window.turnstile.remove(turnstileWidgetId.current);
+        } catch {
+          // Widget war bereits entfernt
+        }
+      }
+      turnstileWidgetId.current = null;
+      setTurnstileToken(null);
+    };
+  }, [submitted, nearViewport]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -99,11 +117,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       if (response.ok) {
         // Reset form and show success state
         setFormData({ name: '', email: '', message: '' });
-        // reset turnstile widget/token so user must re-validate for next submit
-        try {
-          if (window.turnstile && turnstileWidgetId != null) window.turnstile.reset(turnstileWidgetId);
-        } catch (e) {}
-        setTurnstileToken(null);
         setSubmitted(true);
       } else {
         // Try to extract a helpful message from the response
@@ -117,14 +130,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         setErrorMessage(errMsg);
       }
     } catch (err) {
-      setErrorMessage('Verbindungsfehler. Bitte versuchen Sie es später erneut.');
+      setErrorMessage('Verbindungsfehler. Bitte versuch es später noch einmal.');
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <section id="kontakt" className="py-20 sm:py-28 bg-[#FFF9F3] text-[#4a382c] border-t-2 border-[#a49075]">
+    <section ref={sectionRef} id="kontakt" className="py-20 sm:py-28 bg-[#FFF9F3] text-[#4a382c] border-t-2 border-[#a49075]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         
         {/* Header */}
@@ -151,13 +164,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <button
               onClick={() => {
                 setSubmitted(false);
-                setFormData({
-                  name: '',
-                  email: '',
-                  phone: '',
-                  subject: 'Allgemeine Anfrage',
-                  message: '',
-                });
+                setFormData({ name: '', email: '', message: '' });
               }}
               className="bg-[#ffcc00] text-[#4a382c] font-black text-xs uppercase px-6 py-3 transition-colors cursor-pointer border border-[#4a382c]"
             >
@@ -182,6 +189,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   id="contact-name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -198,16 +206,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   id="contact-email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder={"Deine E-Mail-Adresse"}
+                  placeholder={t.contact.placeholderEmail}
                   className="w-full bg-white border-2 border-[#4a382c] px-4 py-3 text-sm focus:outline-none focus:border-[#a49075]"
                 />
               </div>
             </div>
-
-            {/* Only name, email and message are required per spec */}
 
             <div className="space-y-2">
                 <label htmlFor="contact-message" className="text-xs font-black uppercase tracking-wider text-[#4a382c] block">
@@ -227,7 +234,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
 
             {/* Cloudflare Turnstile widget - placed above the submit button as requested */}
-            <div className="pt-2">
+            <div className="pt-2 min-h-[73px]">
               <div ref={turnstileRef} />
             </div>
 

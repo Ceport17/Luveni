@@ -34,13 +34,6 @@
 }
 
 @theme {
-  --color-luveni-bg: #FFF9F3;
-  --color-luveni-contrast: #a49075;
-  --color-luveni-highlight: #ffe26e;
-  --color-luveni-accent: #ffcc00;
-  --color-luveni-accent-hover: #e6b800;
-  --color-luveni-text: #2c231d;
-  --color-luveni-muted: #786858;
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
@@ -56,6 +49,16 @@ h1, h2, h3, .font-display {
   font-family: var(--font-serif);
 }
 
+/* Beim Springen zu #abschnitt nicht unter der festen Kopfzeile landen */
+section[id] {
+  scroll-margin-top: 1rem;
+}
+@media (min-width: 768px) {
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -69,29 +72,6 @@ h1, h2, h3, .font-display {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #8b7960;
-}
-
-/* Parallax and hero animations */
-.parallax-title {
-  transition: transform 0.7s ease, opacity 0.7s ease;
-}
-
-.fade-slide-up {
-  opacity: 0;
-  transform: translateY(18px);
-}
-.fade-slide-up.in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Slight visual polish for parallax images added by scrollEffects */
-.parallax-image {
-  will-change: transform;
-  transition: transform 0.8s cubic-bezier(.22,.9,.32,1);
-}
-.parallax-image[style] {
-  /* inline transform from JS will animate smoothly due to transition above */
 }
 
 /* PT button special effects */
@@ -128,43 +108,6 @@ h1, h2, h3, .font-display {
   100% { opacity: 0; transform: scale(1.0); box-shadow: none; }
 }
 
-/* Masked content inside hero slides */
-.mask {
-  overflow: hidden;
-}
-.mask-inner {
-  transition: transform 0.7s cubic-bezier(.22,.9,.32,1), opacity 0.6s ease;
-  transform: translateY(18px);
-  opacity: 0;
-}
-.mask-inner.in {
-  transform: translateY(0);
-  opacity: 1;
-}
-
-/* If a framed image (border-*) is revealed, animate frame and image as a single unit */
-.border-4.parallax-image {
-  /* give the frame a subtle translate so image appears with the frame */
-  will-change: transform;
-  transition: transform 0.8s cubic-bezier(.22,.9,.32,1), box-shadow 0.6s ease;
-}
-.border-4.parallax-image img {
-  transition: transform 0.8s cubic-bezier(.22,.9,.32,1);
-  transform: translateY(0) !important; /* keep image locked to frame */
-}
-
-/* Generic reveal-on-scroll for sections/content */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: transform 0.7s cubic-bezier(.22,.9,.32,1), opacity 0.6s ease;
-  will-change: transform, opacity;
-}
-.reveal-on-scroll.in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* Scroll-to-top button */
 .scroll-top {
   position: fixed;
@@ -185,12 +128,4 @@ h1, h2, h3, .font-display {
   opacity: 0;
   transform: translateY(8px);
   pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  /* don't show big nav on mobile; header is not sticky */
-  header.md\\:fixed {
-    position: static !important;
-    transform: none !important;
-  }
 }

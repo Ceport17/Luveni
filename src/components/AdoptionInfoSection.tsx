@@ -1,10 +1,10 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { handleLinkClick } from '../utils/links';
 
 interface AdoptionInfoSectionProps {
-  items?: any;
-  onNavigateContact: (subject: string) => void;
+  onNavigateContact: () => void;
 }
 
 export const AdoptionInfoSection: React.FC<AdoptionInfoSectionProps> = ({ onNavigateContact }) => {
@@ -25,13 +25,14 @@ export const AdoptionInfoSection: React.FC<AdoptionInfoSectionProps> = ({ onNavi
             ))}
           </div>
           <div>
-            <button
-              onClick={() => onNavigateContact('Flugpate oder Fragen')}
-              className="bg-[#120e0b] hover:bg-[#281c14] text-[#ffcc00] font-black text-xs uppercase px-6 py-3.5 transition-colors cursor-pointer inline-flex items-center gap-2 border border-[#120e0b] shadow"
+            <a
+              href="/#kontakt"
+              onClick={handleLinkClick(onNavigateContact)}
+              className="bg-[#120e0b] hover:bg-[#281c14] text-[#ffcc00] font-black text-xs uppercase px-6 py-3.5 transition-colors inline-flex items-center gap-2 border border-[#120e0b] shadow"
             >
               <span>{t.adoptionInfo.calloutBtn}</span>
               <ArrowRight className="w-4 h-4 text-[#ffcc00]" />
-            </button>
+            </a>
           </div>
         </div>
 

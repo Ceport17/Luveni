@@ -33,6 +33,8 @@ export const InstagramSection: React.FC = () => {
                 <img
                   src={ueberLuveniImg}
                   alt="lu.veni Instagram Profilbild"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-[65%_center] rounded-full"
                 />
               </div>

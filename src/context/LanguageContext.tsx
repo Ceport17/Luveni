@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Cat } from '../types';
+import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 
 export type Language = 'de' | 'pt';
 
@@ -7,15 +6,12 @@ export const translations = {
   de: {
     // Header
     nav: {
-      home: 'Startseite',
       about: 'Über Luveni',
       cats: 'Vermittlung',
       donation: 'Spenden',
       instagram: 'Instagram',
       aboutMe: 'Über mich',
-      info: 'Vermittlungs-Infos',
       contact: 'Kontakt',
-      cta: 'Katzen Vermittlung',
     },
     translateBtn: 'Traduzir para português',
     translateFlag: '🇵🇹',
@@ -25,7 +21,10 @@ export const translations = {
       slide1: 'Ein kleines lokales Katzenprojekt in der Region Guimarães.',
       slide2: 'Zurück in Portugal. Für die Katzen, die ich nicht vergessen konnte.',
       slide3: 'Kleine Schützlinge werden hier vermittelt.',
-      cta: 'Diese Schützlinge suchen ein liebevolles zuhause.',
+      cta: 'Diese Schützlinge suchen ein liebevolles Zuhause.',
+      alt1: 'Zwei Siam-Mix-Katzen im Dorf: eine auf einem moosigen Stein, eine auf einer Fensterbank neben blauen Futternäpfen',
+      alt2: 'Celia lächelnd am Schreibtisch, eine Siamkatze läuft über den Tisch',
+      alt3: 'Nahaufnahme eines grau-weißen Katers, dahinter unscharf eine Siamkatze',
     },
 
     // Project Intro
@@ -55,23 +54,24 @@ export const translations = {
     catsGrid: {
       tagline: 'SCHÜTZLINGE IN PORTUGAL',
       title: 'VERMITTLUNG',
-      more: 'MEHR »',
-      bottomCta: 'Du möchtest etwas Geld für dieses Projekt spenden?',
-      photoPlaceholder: 'Hier ist bald ein Bild von einer Katze zu sehen, die du adoptieren kannst.',
+      instaLabel: 'Aktuelle Schützlinge',
+      instaTitle: 'Du findest die zu vermittelnden Katzen auf Instagram.',
+      instaText: 'Du hast kein Instagram? Dann schreib mir eine Nachricht und ich schicke dir direkt ein paar Fotos.',
+      instaBtn: 'Auf Instagram ansehen',
+      contactBtn: 'Nachricht schreiben',
+      imageAlt: 'Celia hält zwei Siam-Mix-Kitten im Arm',
       siamNoticeTitle: 'Was ich dir noch zu den Siam-Katzen sagen möchte...',
       siamNoticeDesc: 'Bitte wundere dich nicht, dass du hier einige Siam-Mix Katzen findest – diese Rasse ist in dem Dorf sehr weit verbreitet. Wichtig zu wissen ist: Sie sind zwar extrem süß und wunderschön, haben aber auch einen besonders anhänglichen, menschenbezogenen und aufmerksamkeitsbedürftigen Charakter. Bitte informiere dich vorab gut über diese Rasse! 🤎',
     },
 
     // GoFundMe Donation Section
     donation: {
-      tagline: '',
       title: 'Hilf mir, etwas zu verändern 💛',
       intro: 'Das Tierheim vor Ort unterstützt mich, so gut es kann. Aber die Realität ist leider: Es gibt viel zu viele Katzen und viel zu wenig Ressourcen. Es fehlt an Personal, Zeit und finanziellen Mitteln, um allen Tieren die Hilfe zu geben, die sie dringend brauchen.',
       detailsText1: 'Während ich vor Ort bin, möchte ich nicht mehr wegsehen... Es kommen immer wieder Kosten für tierärztliche Behandlungen, Futter, Medikamente und Kastrationen auf mich zu, die ich alleine nicht tragen kann. Bereits 24 Stunden nach meiner Ankunft hatte ich das erste Kitten auf dem Arm, das sofort operiert werden musste.',
       detailsText2: 'Genau deshalb habe ich diese GoFundMe-Kampagne gestartet. Sie soll mir ermöglichen, direkt zu handeln, wenn Katzen meine Hilfe brauchen. Jede einzelne Spende hilft dabei, Katzen medizinisch zu versorgen, sie zu kastrieren und weiteres Leid zu verhindern.',
       gratitude: 'Danke von Herzen für jede Unterstützung. 🤎',
       btnText: 'JETZT AUF GOFUNDME SPENDEN »',
-      btnSubtext: 'Sichere Weiterleitung zur GoFundMe-Spendenkampagne',
     },
 
     // Adoption Info Section
@@ -105,25 +105,17 @@ export const translations = {
     instagram: {
       title: 'Positive Vibes aus Portugal',
       subtitle: 'Auf Instagram bekommst du noch mehr Einblicke in meine Arbeit vor Ort und in meinen Alltag mit Veni und Lux 😻, die mich für die fünf Monate nach Portugal begleitet haben. Dort nehme ich dich mit und zeige, wie aus einer Idee nach und nach (hoffentlich) etwas Gutes entsteht.',
-      moreBtn: 'Weitere Beiträge anzeigen',
       followBtn: 'auf Instagram folgen (@lu.veni)',
-      openPost: 'Beitrag öffnen',
-      close: 'Schließen',
       bioTitle: 'LUVENI 😸 🤎',
       bioPoint1: 'privat organisiertes Katzenprojekt',
       bioPoint2: 'in einem Dorf Nähe Guimarães 🇵🇹',
       bioPoint3: 'positive Vibes only 💛',
-      startingNoticeTitle: 'Ich starte gerade frisch mit meinem Instagram-Kanal!',
       startingNoticeText: 'Folge mir gerne auf Instagram, damit du von Anfang an dabei bist.',
-      postsCount: '0 Beiträge',
-      followersCount: '10 Follower',
-      followingCount: '0 Gefolgt',
     },
 
     // About Me & Main Work Section
     aboutMe: {
       bannerText: 'Du möchtest mehr über mich persönlich erfahren?',
-      bannerBtn: 'Mehr erfahren',
       title: 'ÜBER MICH',
       subtitle: 'Eigentlich bin ich AI Marketing Managerin.',
       p1: 'Ich bin Celia Rodrigues, 30 Jahre alt, lebe in Hamburg und habe zuerst Politikwissenschaft und später Medieninformatik studiert. Zwei ziemlich unterschiedliche Studiengänge, die heute aber irgendwie perfekt zusammenpassen. Denn mich interessiert vor allem, wie Menschen, Kommunikation und Technologie zusammenspielen.',
@@ -148,10 +140,7 @@ export const translations = {
       labelName: 'Name *',
       placeholderName: 'Dein vollständiger Name',
       labelEmail: 'E-Mail Adresse *',
-      placeholderEmail: 'deine@email.de',
-      labelPhone: 'Telefonnummer (optional)',
-      placeholderPhone: '+49 123 456789',
-      labelSubject: 'Betreff *',
+      placeholderEmail: 'Deine E-Mail-Adresse',
       labelMessage: 'Deine Nachricht *',
       placeholderMessage: 'Schreibe mir deine Fragen oder Wünsche...',
       submitting: 'WIRD GESENDET...',
@@ -167,109 +156,18 @@ export const translations = {
       rights: 'Alle Rechte vorbehalten.',
     },
 
-    // Cat Modal
-    modal: {
-      vaccinated: '✓ Geimpft',
-      neutered: '✓ Kastriert',
-      chipped: '✓ Gechipt',
-      euPass: '✓ EU-Pass',
-      charTitle: 'Charakter und Geschichte',
-      close: 'Schließen',
-      inquire: 'Anfragen / Adoptieren',
-      ageLabel: 'Alter:',
-      genderLabel: 'Geschlecht:',
-      statusLabel: 'Status:',
-    },
 
-    // Cat Item Translation Mapper
-    cats: {
-      'cat-1': {
-        name: 'Mel und Koro',
-        age: 'ca. Mai 2026',
-        gender: 'weiblich',
-        status: 'Frei',
-        location: 'Pflegestelle bei Guimarães (Portugal)',
-        tags: ['In Vorbereitung', 'Schützling'],
-        health: 'Tierärztlich versorgt, gechipt & geimpft',
-        story: 'Geschwister – wollen zusammen vermittelt werden.',
-        fullDescription: 'Mel schnurrt schon, wenn sie dich sieht und könnte stundenlang mit dir kuscheln. Koro wird aussehen wie eine Siamkatze: immer gut drauf, vor nichts ängstlich, viel am Springen und Klettern.\n\nDie beiden sind Geschwister und möchten zusammen ein Zuhause finden. Geboren ca. Mai 2026.',
-        personality: ['In Vorbereitung'],
-      },
-      'cat-2': {
-        name: 'Koro',
-        age: 'In Vorbereitung',
-        gender: 'männlich',
-        status: 'Frei',
-        location: 'Pflegestelle bei Guimarães (Portugal)',
-        tags: ['In Vorbereitung', 'Schützling'],
-        health: 'Tierärztlich versorgt, gechipt & geimpft',
-        story: 'Koro wird aussehen wie eine Siamkatze, ist immer gut drauf, hat vor nichts angst und ist immer am springen und klettern.',
-        fullDescription: 'Koro wird aussehen wie eine Siamkatze. Er ist sehr aufgeweckt, mutig und klettert und springt viel.\n\nEr ist Teil eines Geschwisterpaars und möchte zusammen mit Mel vermittelt werden.',
-        personality: ['In Vorbereitung'],
-      },
-      'cat-3': {
-        name: 'Hier steht bald ein Name',
-        age: 'In Vorbereitung',
-        gender: 'männlich',
-        status: 'Frei',
-        location: 'Pflegestelle bei Guimarães (Portugal)',
-        tags: ['Siam-Mix', 'In Vorbereitung'],
-        health: 'Tierärztlich versorgt, gechipt & geimpft',
-        story: 'Hier kannst du ein paar Details zu der Katze lesen.',
-        fullDescription: 'Hier kannst du ein paar Details zu der Katze lesen.',
-        personality: ['In Vorbereitung'],
-      },
-      'cat-4': {
-        name: 'Hier steht bald ein Name',
-        age: 'In Vorbereitung',
-        gender: 'weiblich',
-        status: 'Frei',
-        location: 'Pflegestelle bei Guimarães (Portugal)',
-        tags: ['In Vorbereitung', 'Schützling'],
-        health: 'Tierärztlich versorgt, gechipt & geimpft',
-        story: 'Hier kannst du ein paar Details zu der Katze lesen.',
-        fullDescription: 'Hier kannst du ein paar Details zu der Katze lesen.',
-        personality: ['In Vorbereitung'],
-      },
-      'cat-5': {
-        name: 'Hier steht bald ein Name',
-        age: 'In Vorbereitung',
-        gender: 'männlich',
-        status: 'Frei',
-        location: 'Pflegestelle bei Guimarães (Portugal)',
-        tags: ['In Vorbereitung', 'Schützling'],
-        health: 'Tierärztlich versorgt, gechipt & geimpft',
-        story: 'Hier kannst du ein paar Details zu der Katze lesen.',
-        fullDescription: 'Hier kannst du ein paar Details zu der Katze lesen.',
-        personality: ['In Vorbereitung'],
-      },
-      'cat-6': {
-        name: 'Hier steht bald ein Name',
-        age: 'In Vorbereitung',
-        gender: 'weiblich',
-        status: 'Frei',
-        location: 'Pflegestelle bei Guimarães (Portugal)',
-        tags: ['In Vorbereitung', 'Schützling'],
-        health: 'Tierärztlich versorgt, gechipt & geimpft',
-        story: 'Hier kannst du ein paar Details zu der Katze lesen.',
-        fullDescription: 'Hier kannst du ein paar Details zu der Katze lesen.',
-        personality: ['In Vorbereitung'],
-      },
-    } as Record<string, any>,
   },
 
   pt: {
     // Header
     nav: {
-      home: 'Início',
       about: 'Sobre a Luveni',
       cats: 'Adoção',
       donation: 'Doações',
       instagram: 'Instagram',
       aboutMe: 'Sobre mim',
-      info: 'Info sobre Adoção',
       contact: 'Contacto',
-      cta: 'Adoção de Gatos',
     },
     translateBtn: 'Auf Deutsch übersetzen',
     translateFlag: '🇩🇪',
@@ -280,6 +178,9 @@ export const translations = {
       slide2: 'De volta a Portugal. Pelos gatos que não consegui esquecer.',
       slide3: 'Pequenos protegidos procuram um lar aqui.',
       cta: 'Estes protegidos procuram um lar cheio de amor.',
+      alt1: 'Dois gatos cruzados de siamês na aldeia: um numa pedra com musgo, outro num parapeito ao lado de taças azuis',
+      alt2: 'Celia sorridente à secretária, com um gato siamês a passear pela mesa',
+      alt3: 'Grande plano de um gato cinzento e branco, com um gato siamês desfocado atrás',
     },
 
     // Project Intro
@@ -309,23 +210,24 @@ export const translations = {
     catsGrid: {
       tagline: 'GATOS ACOLHIDOS EM PORTUGAL',
       title: 'ADOÇÃO',
-      more: 'MAIS »',
-      bottomCta: 'Gostavas de doar algum dinheiro para este projeto?',
-      photoPlaceholder: 'Em breve verás aqui a foto de um gato que podes adotar.',
+      instaLabel: 'Gatos para adoção',
+      instaTitle: 'Encontras os gatos para adoção no Instagram.',
+      instaText: 'Não tens Instagram? Então envia-me uma mensagem e eu mando-te logo algumas fotos.',
+      instaBtn: 'Ver no Instagram',
+      contactBtn: 'Enviar mensagem',
+      imageAlt: 'Celia com dois gatinhos siameses ao colo',
       siamNoticeTitle: 'O que gostava de te dizer sobre os gatos Siameses...',
       siamNoticeDesc: 'Não te admires de ver por aqui vários gatos cruzados de Siamês – esta raça é muito comum na aldeia. É muito importante saberes que, embora sejam incrivelmente fofos, têm um caráter particularmente apegado, carinhoso e que exige muita atenção. Por favor, informa-te bem sobre esta raça antes de adotar! 🤎',
     },
 
     // GoFundMe Donation Section
     donation: {
-      tagline: '',
       title: 'Ajuda-me a fazer a diferença 💛',
       intro: 'O abrigo local apoia-me tanto quanto pode. Mas a realidade é esta: há muitos gatos e recursos muito poucos. Faltam pessoal, tempo e meios financeiros para dar a todos os animais a ajuda de que tanto precisam.',
       detailsText1: 'Enquanto estou no terreno, não quero fechar os olhos... Surgem constantemente custos com tratamentos veterinários, comida, medicamentos e esterilizações que eu sozinha não consigo suportar. Apenas 24 horas depois da minha chegada, tive o primeiro gatinho ao colo que teve de ser operado de imediato.',
       detailsText2: 'Por isso criei esta campanha no GoFundMe. Ela permite-me agir diretamente quando os gatos precisam da minha ajuda. Cada donativo ajuda a tratar gatos, a esterilizá-los e a evitar mais sofrimento.',
       gratitude: 'Obrigada de coração por qualquer apoio. 🤎',
       btnText: 'DOAR AGORA NO GOFUNDME »',
-      btnSubtext: 'Redirecionamento seguro para a campanha GoFundMe',
     },
 
     // Adoption Info Section
@@ -359,25 +261,17 @@ export const translations = {
     instagram: {
       title: 'Positive Vibes de Portugal',
       subtitle: 'No Instagram tens ainda mais detalhes sobre o meu trabalho no terreno e o meu dia a dia com a Veni e o Lux 😻, que me acompanharam durante cinco meses para Portugal. Acompanha como uma ideia ganha vida!',
-      moreBtn: 'Ver mais publicações',
       followBtn: 'Seguir no Instagram (@lu.veni)',
-      openPost: 'Abrir publicação',
-      close: 'Fechar',
       bioTitle: 'LUVENI 😸 🤎',
       bioPoint1: 'projeto de gatos organizado de forma privada',
       bioPoint2: 'numa aldeia perto de Guimarães 🇵🇹',
       bioPoint3: 'positive Vibes only 💛',
-      startingNoticeTitle: 'Estou a começar agora no meu canal do Instagram!',
       startingNoticeText: 'Segue-me no Instagram para estares a par de tudo desde o início!',
-      postsCount: '0 Publicações',
-      followersCount: '10 Seguidores',
-      followingCount: '0 A seguir',
     },
 
     // About Me & Main Work Section
     aboutMe: {
       bannerText: 'Queres saber mais sobre mim pessoalmente?',
-      bannerBtn: 'Saber mais',
       title: 'SOBRE MIM',
       subtitle: 'Na verdade, sou AI Manager.',
       p1: 'Sou Celia Rodrigues, tenho 30 anos, vivo em Hamburgo e estudei primeiro Ciência Política e mais tarde Informática de Comunicação Social. Dois cursos bastante diferentes, mas que hoje se complementam perfeitamente. Porque o que mais me interessa é como as pessoas, a comunicação e a tecnologia se interligam.',
@@ -402,10 +296,7 @@ export const translations = {
       labelName: 'Nome *',
       placeholderName: 'O teu nome completo',
       labelEmail: 'Endereço de E-mail *',
-      placeholderEmail: 'oteuemail@exemplo.com',
-      labelPhone: 'Número de Telefone (opcional)',
-      placeholderPhone: '+351 912 345 678',
-      labelSubject: 'Assunto *',
+      placeholderEmail: 'O teu e-mail',
       labelMessage: 'A tua mensagem *',
       placeholderMessage: 'Escreve-me as tuas dúvidas ou pedidos...',
       submitting: 'A ENVIAR...',
@@ -421,95 +312,7 @@ export const translations = {
       rights: 'Todos os direitos reservados.',
     },
 
-    // Cat Modal
-    modal: {
-      vaccinated: '✓ Vacinado/a',
-      neutered: '✓ Esterilizado/a',
-      chipped: '✓ Com Chip',
-      euPass: '✓ Passaporte UE',
-      charTitle: 'Caráter e História',
-      close: 'Fechar',
-      inquire: 'Pedir Informações / Adotar',
-      ageLabel: 'Idade:',
-      genderLabel: 'Género:',
-      statusLabel: 'Estado:',
-    },
 
-    // Cat Item Translation Mapper
-    cats: {
-      'cat-1': {
-        name: 'Em breve estará aqui um nome',
-        age: 'Em preparação',
-        gender: 'fêmea',
-        status: 'Livre',
-        location: 'Família de Acolhimento em Guimarães (Portugal)',
-        tags: ['Em preparação', 'Gatinho'],
-        health: 'Cuidados veterinários, chip e vacinas',
-        story: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        fullDescription: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        personality: ['Em preparação'],
-      },
-      'cat-2': {
-        name: 'Em breve estará aqui um nome',
-        age: 'Em preparação',
-        gender: 'macho',
-        status: 'Livre',
-        location: 'Família de Acolhimento em Guimarães (Portugal)',
-        tags: ['Em preparação', 'Gatinho'],
-        health: 'Cuidados veterinários, chip e vacinas',
-        story: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        fullDescription: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        personality: ['Em preparação'],
-      },
-      'cat-3': {
-        name: 'Em breve estará aqui um nome',
-        age: 'Em preparação',
-        gender: 'macho',
-        status: 'Livre',
-        location: 'Família de Acolhimento em Guimarães (Portugal)',
-        tags: ['Cruzado de Siamês', 'Em preparação'],
-        health: 'Cuidados veterinários, chip e vacinas',
-        story: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        fullDescription: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        personality: ['Em preparação'],
-      },
-      'cat-4': {
-        name: 'Em breve estará aqui um nome',
-        age: 'Em preparação',
-        gender: 'fêmea',
-        status: 'Livre',
-        location: 'Família de Acolhimento em Guimarães (Portugal)',
-        tags: ['Em preparação', 'Gatinho'],
-        health: 'Cuidados veterinários, chip e vacinas',
-        story: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        fullDescription: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        personality: ['Em preparação'],
-      },
-      'cat-5': {
-        name: 'Em breve estará aqui um nome',
-        age: 'Em preparação',
-        gender: 'macho',
-        status: 'Livre',
-        location: 'Família de Acolhimento em Guimarães (Portugal)',
-        tags: ['Em preparação', 'Gatinho'],
-        health: 'Cuidados veterinários, chip e vacinas',
-        story: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        fullDescription: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        personality: ['Em preparação'],
-      },
-      'cat-6': {
-        name: 'Em breve estará aqui um nome',
-        age: 'Em preparação',
-        gender: 'fêmea',
-        status: 'Livre',
-        location: 'Família de Acolhimento em Guimarães (Portugal)',
-        tags: ['Em preparação', 'Gatinho'],
-        health: 'Cuidados veterinários, chip e vacinas',
-        story: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        fullDescription: 'Aqui poderás ler alguns detalhes sobre o gato.',
-        personality: ['Em preparação'],
-      },
-    } as Record<string, any>,
   },
 };
 
@@ -518,7 +321,6 @@ interface LanguageContextType {
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
   t: typeof translations['de'];
-  getCatData: (cat: Cat) => Cat;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -532,26 +334,13 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
 
   const currentT = translations[language];
 
-  const getCatData = (originalCat: Cat): Cat => {
-    const translatedCatMap = currentT.cats[originalCat.id];
-    if (!translatedCatMap) return originalCat;
-
-    return {
-      ...originalCat,
-      name: translatedCatMap.name || originalCat.name,
-      age: translatedCatMap.age || originalCat.age,
-      gender: (translatedCatMap.gender as 'männlich' | 'weiblich') || originalCat.gender,
-      status: (translatedCatMap.status as any) || originalCat.status,
-      location: translatedCatMap.location || originalCat.location,
-      tags: translatedCatMap.tags || originalCat.tags,
-      health: translatedCatMap.health || originalCat.health,
-      story: translatedCatMap.story || originalCat.story,
-      fullDescription: translatedCatMap.fullDescription || originalCat.fullDescription,
-    };
-  };
+  // Sprache auch im <html lang> setzen (für Screenreader, Übersetzer und Agenten)
+  useEffect(() => {
+    document.documentElement.lang = language === 'pt' ? 'pt-PT' : 'de';
+  }, [language]);
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t: currentT, getCatData }}>
+    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t: currentT }}>
       {children}
     </LanguageContext.Provider>
   );

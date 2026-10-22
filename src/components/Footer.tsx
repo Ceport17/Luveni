@@ -1,6 +1,8 @@
 import React from 'react';
-import { Heart, Instagram, Mail, Phone, MapPin } from 'lucide-react';
+import { Heart, Mail, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { handleLinkClick } from '../utils/links';
+import { PATHS } from '../routes';
 
 interface FooterProps {
   onNavigate: (id: string) => void;
@@ -22,6 +24,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenImpressum, onO
               <img
                 src="/logo.png"
                 alt="Luveni Logo"
+                width={168}
+                height={84}
                 className="h-12 sm:h-16 w-auto object-contain rounded"
               />
             </div>
@@ -32,53 +36,53 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenImpressum, onO
 
           {/* Col 2: Navigation */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="font-display text-sm font-black text-[#ffcc00] uppercase tracking-wider">
+            <h2 className="font-display text-sm font-black text-[#ffcc00] uppercase tracking-wider">
               {t.footer.navTitle}
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs font-bold uppercase tracking-wider">
               <li>
-                <button onClick={() => onNavigate('einleitung')} className="hover:text-[#ffcc00] cursor-pointer">
+                <a href="/#einleitung" onClick={handleLinkClick(() => onNavigate('einleitung'))} className="normal-case hover:text-[#ffcc00]">
                   {t.nav.about}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('vermittlung')} className="hover:text-[#ffcc00] cursor-pointer">
+                <a href="/#vermittlung" onClick={handleLinkClick(() => onNavigate('vermittlung'))} className="normal-case hover:text-[#ffcc00]">
                   {t.nav.cats}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('spenden')} className="hover:text-[#ffcc00] cursor-pointer">
+                <a href="/#spenden" onClick={handleLinkClick(() => onNavigate('spenden'))} className="normal-case hover:text-[#ffcc00]">
                   {t.nav.donation}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('instagram')} className="hover:text-[#ffcc00] cursor-pointer">
+                <a href="/#instagram" onClick={handleLinkClick(() => onNavigate('instagram'))} className="normal-case hover:text-[#ffcc00]">
                   {t.nav.instagram}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => onNavigate('kontakt')} className="hover:text-[#ffcc00] cursor-pointer">
+                <a href="/#kontakt" onClick={handleLinkClick(() => onNavigate('kontakt'))} className="normal-case hover:text-[#ffcc00]">
                   {t.nav.contact}
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={onOpenImpressum} className="hover:text-[#ffcc00] cursor-pointer">
+                <a href={PATHS.impressum} onClick={handleLinkClick(onOpenImpressum)} className="normal-case hover:text-[#ffcc00]">
                   Impressum
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={onOpenDatenschutz} className="hover:text-[#ffcc00] cursor-pointer">
+                <a href={PATHS.datenschutz} onClick={handleLinkClick(onOpenDatenschutz)} className="normal-case hover:text-[#ffcc00]">
                   Datenschutz
-                </button>
+                </a>
               </li>
             </ul>
           </div>
 
           {/* Col 3: Contact Info */}
           <div className="md:col-span-4 space-y-3 font-sans text-xs text-white/90">
-            <h4 className="font-display text-sm font-black text-[#ffcc00] uppercase tracking-wider">
+            <h2 className="font-display text-sm font-black text-[#ffcc00] uppercase tracking-wider">
               {t.footer.contactTitle}
-            </h4>
+            </h2>
             <p className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#ffcc00] flex-shrink-0" />
               <span>{t.footer.location}</span>
@@ -90,15 +94,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenImpressum, onO
               </a>
             </p>
             <p className="pt-2 text-[10px] uppercase text-white/60 flex items-center gap-2 flex-wrap">
-              <span>© {new Date().getFullYear()} Luveni. {t.footer.rights}</span>
+              <span suppressHydrationWarning>© {new Date().getFullYear()} Luveni. {t.footer.rights}</span>
               <span>•</span>
-              <button onClick={onOpenImpressum} className="hover:text-[#ffcc00] underline cursor-pointer">
-                Impressum
-              </button>
+              <a href={PATHS.impressum} onClick={handleLinkClick(onOpenImpressum)} className="normal-case hover:text-[#ffcc00] underline">
+                  Impressum
+                </a>
               <span>•</span>
-              <button onClick={onOpenDatenschutz} className="hover:text-[#ffcc00] underline cursor-pointer">
-                Datenschutz
-              </button>
+              <a href={PATHS.datenschutz} onClick={handleLinkClick(onOpenDatenschutz)} className="normal-case hover:text-[#ffcc00] underline">
+                  Datenschutz
+                </a>
             </p>
           </div>
         </div>

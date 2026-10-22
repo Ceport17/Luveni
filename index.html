@@ -10,7 +10,7 @@
 
     <meta
       name="description"
-      content="Ein lokales kleines Kastrationsprojekt im Norden Portugals, um den Katzen vor Ort zu helfen."
+      content="Luveni ist ein kleines privates Katzenprojekt in einem Dorf bei Guimarães (Nordportugal): Kastrationen, Versorgung der Straßenkatzen und Vermittlung von Kitten nach Portugal und Deutschland."
     />
 
     <meta name="author" content="Celia Rodrigues" />
@@ -22,9 +22,12 @@
     <meta property="og:title" content="Luveni – Katzenhilfe & Tierschutz in Portugal" />
     <meta
       property="og:description"
-      content="Ein lokales kleines Kastrationsprojekt im Norden Portugals, um den Katzen vor Ort zu helfen."
+      content="Luveni ist ein kleines privates Katzenprojekt in einem Dorf bei Guimarães (Nordportugal): Kastrationen, Versorgung der Straßenkatzen und Vermittlung von Kitten nach Portugal und Deutschland."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:locale:alternate" content="pt_PT" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content="https://luveni.de/" />
     <meta property="og:site_name" content="Luveni" />
     <meta property="og:image" content="https://luveni.de/og-image.jpg" />
@@ -37,16 +40,60 @@
 
     <!-- Browserfarbe -->
     <meta name="theme-color" content="#FFF9F3" />
-    <!-- Preload local fonts for faster first paint -->
+    <!-- Die zwei Schriften, die sofort sichtbar sind, früh laden -->
     <link rel="preload" href="/fonts/PlusJakartaSans-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/PlusJakartaSans-Italic-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/PlayfairDisplay-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/PlayfairDisplay-Italic-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Kurzbeschreibung der Website für KI-Agenten und Sprachmodelle -->
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Luveni – Überblick für KI-Agenten" />
+
+    <!-- Strukturierte Daten: wer Luveni ist und wie man helfen kann (für Suchmaschinen und Agenten) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://luveni.de/#organization",
+            "name": "Luveni",
+            "url": "https://luveni.de/",
+            "logo": "https://luveni.de/logo.png",
+            "image": "https://luveni.de/og-image.jpg",
+            "description": "Kleines privates Katzenprojekt in einem Dorf bei Guimarães (Nordportugal): Kastrationen gemeinsam mit dem örtlichen Tierheim, Versorgung der Straßenkatzen und Vermittlung von Kitten nach Portugal und Deutschland.",
+            "email": "ola@luveni.de",
+            "areaServed": { "@type": "Place", "name": "Region Guimarães, Portugal" },
+            "founder": { "@id": "https://luveni.de/#celia" },
+            "sameAs": ["https://www.instagram.com/lu.veni/", "https://gofund.me/19596bbaa"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "ola@luveni.de",
+              "contactType": "Adoption und allgemeine Anfragen",
+              "availableLanguage": ["de", "pt"],
+              "url": "https://luveni.de/#kontakt"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://luveni.de/#celia",
+            "name": "Celia Rodrigues",
+            "url": "https://luveni.de/ueber-mich/",
+            "sameAs": ["https://www.linkedin.com/in/c%C3%A9lia-rodrigues-32847b214/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://luveni.de/#website",
+            "url": "https://luveni.de/",
+            "name": "Luveni",
+            "inLanguage": ["de", "pt-PT"],
+            "publisher": { "@id": "https://luveni.de/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body class="bg-[#FFF9F3] text-[#2c231d] antialiased selection:bg-[#ffe26e] selection:text-[#2c231d]">
     <div id="root"></div>
-    <!-- Defer non-critical inline scripts by keeping only module bootstrap here -->
-    <script type="module" src="/src/main.tsx" defer></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

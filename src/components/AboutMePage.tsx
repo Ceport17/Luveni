@@ -1,21 +1,16 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Linkedin, ExternalLink, Home } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { handleLinkClick } from '../utils/links';
 import uebermichImg from './uebermich.webp';
 import veniluxImg from './venilux.webp';
 
 interface AboutMePageProps {
   onBackToHome: () => void;
-  onNavigateToContact?: () => void;
 }
 
 export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
   const { t } = useLanguage();
-
-  // Scroll to top when opening page
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#FFF9F3] text-[#4a382c] font-sans pb-24">
@@ -56,7 +51,9 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
             <div className="border-4 border-[#4a382c] bg-black overflow-hidden mb-8">
               <img
                 src={veniluxImg}
-                alt="Veni und Lux"
+                alt="Veni und Lux, Celias Katzen"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-[360px] sm:h-[460px] md:h-[520px] object-cover [object-position:50%_30%]"
               />
             </div>
@@ -83,7 +80,7 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
               href={t.aboutMe?.linkedInUrl || 'https://www.linkedin.com/in/c%C3%A9lia-rodrigues-32847b214/'}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-[#0077b5] hover:bg-[#005885] text-white font-bold text-sm sm:text-base px-6 py-3.5 border-2 border-[#0f0b08] shadow-md transition-all cursor-pointer hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-3 bg-[#0077b5] hover:bg-[#005885] text-white font-bold text-sm sm:text-base px-6 py-3.5 border-2 border-[#0f0b08] shadow-md transition-all hover:scale-105 active:scale-95"
               aria-label="LinkedIn Profile"
             >
               <Linkedin className="w-6 h-6 text-white shrink-0" />
@@ -95,13 +92,14 @@ export const AboutMePage: React.FC<AboutMePageProps> = ({ onBackToHome }) => {
 
         {/* Return Button */}
         <div className="pt-8 flex justify-start">
-          <button
-            onClick={onBackToHome}
-            className="bg-[#36281e] hover:bg-[#281d15] text-white font-black text-xs uppercase px-6 py-3.5 transition-colors cursor-pointer inline-flex items-center gap-2 border border-white/20"
+          <a
+            href="/"
+            onClick={handleLinkClick(onBackToHome)}
+            className="bg-[#36281e] hover:bg-[#281d15] text-white font-black text-xs uppercase px-6 py-3.5 transition-colors inline-flex items-center gap-2 border border-white/20"
           >
             <Home className="w-4 h-4" />
             <span>{t.aboutMe?.backHome || 'Zurück zur Startseite'}</span>
-          </button>
+          </a>
         </div>
 
       </main>

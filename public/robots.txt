@@ -1,0 +1,5 @@
+# Luveni – alle Suchmaschinen und KI-Agenten sind willkommen
+User-agent: *
+Allow: /
+
+Sitemap: https://luveni.de/sitemap.xml

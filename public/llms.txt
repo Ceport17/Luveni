@@ -1,0 +1,33 @@
+# Luveni
+
+> Luveni ist ein kleines privates Katzenprojekt von Celia Rodrigues in einem Dorf bei Guimarães im Norden Portugals. Gemeinsam mit dem örtlichen Tierheim werden Straßenkatzen kastriert und versorgt; Kitten werden in ein liebevolles Zuhause in Portugal oder Deutschland vermittelt. Die Website ist auf Deutsch, eine portugiesische Fassung lässt sich auf der Seite umschalten.
+
+## Worum es geht
+
+- **Kastrationen:** Gemeinsam mit dem Tierheim vor Ort soll die Zahl der Straßenkatzen langfristig sinken.
+- **Versorgung:** Erwachsene Katzen bleiben in ihrem Revier und werden regelmäßig gefüttert und bei Bedarf medizinisch versorgt.
+- **Vermittlung:** Kitten suchen Familien, die ihnen einen sicheren Start schenken. Viele sind Siam-Mixe – sehr anhänglich und menschenbezogen.
+
+## Katze adoptieren
+
+- Die aktuell zu vermittelnden Katzen stehen auf Instagram: [@lu.veni](https://www.instagram.com/lu.veni/). Ohne Instagram-Konto schickt Celia auf Anfrage Fotos.
+- Ablauf: Kennenlernen (Telefon, online oder vor Ort bei Guimarães) → gemeinsame Entscheidung, ob es passt → Übergabe in Portugal oder organisierter Transport nach Deutschland → Schutzvertrag; Impfungen, Chip und EU-Heimtierausweis sind erledigt.
+- Wohnungskatzen sollen nicht allein leben, sondern einen Artgenossen an ihrer Seite haben.
+- Details: [Vermittlung](https://luveni.de/#vermittlung), [Ablauf der Adoption](https://luveni.de/#informationen)
+
+## Unterstützen
+
+- Spenden über GoFundMe für Tierarzt, Futter, Medikamente und Kastrationen: [gofund.me/19596bbaa](https://gofund.me/19596bbaa)
+
+## Kontakt
+
+- Kontaktformular: [luveni.de/#kontakt](https://luveni.de/#kontakt) (Felder: Name, E-Mail, Nachricht; mit Spamschutz von Cloudflare Turnstile)
+- E-Mail: [ola@luveni.de](mailto:ola@luveni.de)
+- Sprachen: Deutsch, Portugiesisch
+
+## Seiten
+
+- [Startseite](https://luveni.de/): Projekt, Vermittlung, Spenden, Instagram, Adoptionsablauf, Kontakt
+- [Über mich](https://luveni.de/ueber-mich/): Celia Rodrigues, KI-Managerin aus Hamburg, und wie Luveni neben ihrem Job entsteht
+- [Impressum](https://luveni.de/impressum/)
+- [Datenschutz](https://luveni.de/datenschutz/)
